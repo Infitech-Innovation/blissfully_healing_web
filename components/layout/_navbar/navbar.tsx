@@ -40,7 +40,12 @@ export function Navbar() {
   const templesActive = pathname.startsWith("/temples");
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-50 border-b border-[#eadfd4] bg-white/90 backdrop-blur" onKeyDown={(event) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        setTempleMenuOpen(false);
+      }
+    }}>
       <nav className="mx-auto flex max-w-7xl items-center justify-between gap-5 px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
         <Link
           href="/homepage#top"
@@ -63,7 +68,7 @@ export function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden items-center gap-[26px] text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-[#6f5c4f] lg:flex">
+        <div className="hidden items-center gap-[26px] text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-[#6f5c4f] xl:flex">
           <Link
             href="/homepage#journey"
             aria-current={isActive("/homepage#journey") ? "page" : undefined}
@@ -176,20 +181,21 @@ export function Navbar() {
 
         <button
           type="button"
-          className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-[#eadfd4] text-[#2f251f] transition hover:bg-[#f8f0e8] lg:hidden"
+          className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-md border border-[#eadfd4] text-[#2f251f] transition hover:bg-[#f8f0e8] xl:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="mobile-navigation"
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
       </nav>
 
       {open && (
-        <div className="border-t border-[#eadfd4] bg-white px-4 py-4 shadow-lg shadow-[#2f251f]/5 sm:px-6 lg:hidden">
+        <div id="mobile-navigation" data-lenis-prevent className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-[#eadfd4] bg-white px-4 py-4 shadow-lg shadow-[#2f251f]/5 sm:max-h-[calc(100dvh-6rem)] sm:px-6 xl:hidden">
           <div className="mx-auto grid max-w-7xl gap-1 text-sm font-semibold uppercase tracking-[0.14em] text-[#6f5c4f]">
             <Link
-              href="/homepage"
+              href="/homepage#journey"
               aria-current={isActive("/homepage") ? "page" : undefined}
               onClick={() => setOpen(false)}
               className={`rounded-md px-3 py-2 transition hover:bg-[#f8f0e8] hover:text-[#8f6249] ${isActive("/homepage#journey") ? "bg-[#f8f0e8] text-[#8f6249]" : ""}`}

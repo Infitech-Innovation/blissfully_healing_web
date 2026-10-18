@@ -31,8 +31,8 @@ export default function ContactSidebar() {
         <div className="mt-6 space-y-4 text-white/75">
           {contactDetails.map((item) => (
             <p key={item.label} className="flex items-center gap-3">
-              <item.icon className="h-5 w-5 text-[#d8b06a]" />
-              {item.label}
+              <item.icon className="h-5 w-5 shrink-0 text-[#d8b06a]" />
+              <span className="min-w-0 break-words">{item.label}</span>
             </p>
           ))}
           <p className="flex items-center gap-3">

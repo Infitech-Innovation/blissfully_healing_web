@@ -168,7 +168,7 @@ export function GroupDetailSkeleton() {
           </div>
         </section>
 
-        <aside className="space-y-6 lg:sticky lg:top-8 lg:self-start">
+        <aside className="space-y-6 lg:sticky lg:top-28 lg:self-start">
           <div className="overflow-hidden rounded-[8px] border border-[#eadfd4] bg-white shadow-[0_18px_45px_rgba(63,52,44,0.08)]">
             <div className="border-b border-[#eadfd4] bg-[#fffaf6] p-6">
               <SkeletonBlock className="mb-4 h-4 w-40" />

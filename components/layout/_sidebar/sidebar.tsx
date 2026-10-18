@@ -285,7 +285,7 @@ export const Sidebar = ({
   return (
     <aside
       className={cn(
-        "sticky top-0 hidden h-screen shrink-0 border-r border-border bg-background transition-[width] duration-200 md:block",
+        "sticky top-0 hidden h-dvh shrink-0 border-r border-border bg-background transition-[width] duration-200 md:block",
         collapsed ? "w-16" : "w-64",
       )}
     >

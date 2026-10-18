@@ -52,6 +52,7 @@ export function TempleHeader({
       </p>
       <div className="col-start-3 flex items-center justify-self-end gap-2 max-[900px]:col-start-2 max-[520px]:gap-1">
         <Button
+          aria-label="End meditation"
           size="sm"
           variant="ghost"
           className="h-9 shrink-0 gap-2 rounded-full border border-[#c6a15b38] bg-[#c6a15b0d] px-3 text-[0.58rem] uppercase tracking-[0.14em] text-[#d8c9b3] transition-colors hover:bg-[#c6a15b1f] hover:text-[#f1d79b] sm:px-4 sm:text-[0.62rem]"
@@ -61,6 +62,7 @@ export function TempleHeader({
           <span className="max-[520px]:hidden">End Meditation</span>
         </Button>
         <Button
+          aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
           aria-pressed={soundOn}
           size="sm"
           variant="ghost"

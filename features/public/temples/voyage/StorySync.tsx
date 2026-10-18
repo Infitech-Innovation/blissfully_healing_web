@@ -1,20 +1,38 @@
 "use client";
-import {useEffect} from "react";
-export default function StorySync(){
- useEffect(()=>{
-  const els = [...document.querySelectorAll("[data-voyage-chapter]")] as HTMLElement[];
-  const update=()=>{
-    const vh=innerHeight;
-    els.forEach((el)=>{
-      const r=el.getBoundingClientRect();
-      const d=Math.abs((r.top+r.height/2)-vh/2);
-      el.style.setProperty("--op", String(Math.max(0, 1 - d / (vh * 0.82))));
-    });
-    document.documentElement.style.setProperty("--p", String(scrollY));
-  };
-  addEventListener("scroll", update, {passive: true});
-  update();
-  return ()=> removeEventListener("scroll", update);
- },[]);
- return null;
+
+import { useEffect } from "react";
+
+export default function StorySync() {
+  useEffect(() => {
+    const chapters = Array.from(document.querySelectorAll<HTMLElement>("[data-voyage-chapter]"));
+    let frame = 0;
+
+    const update = () => {
+      frame = 0;
+      const viewportHeight = window.innerHeight;
+      chapters.forEach((chapter) => {
+        const bounds = chapter.getBoundingClientRect();
+        const distance = Math.abs(bounds.top + bounds.height / 2 - viewportHeight / 2);
+        chapter.style.setProperty("--op", String(Math.max(0, 1 - distance / (viewportHeight * 0.82))));
+      });
+      document.documentElement.style.setProperty("--p", String(window.scrollY));
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+    update();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      document.documentElement.style.removeProperty("--p");
+    };
+  }, []);
+
+  return null;
 }

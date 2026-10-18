@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "lenis/dist/lenis.css";
 
 @plugin "@tailwindcss/typography";
 
@@ -181,8 +182,33 @@ button {
   overflow: hidden;
 } */
 main {
-  overflow-x: hidden;
-  overflow-y: auto;
+  min-width: 0;
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+  scrollbar-gutter: stable;
+}
+html.lenis {
+  scroll-behavior: auto;
+}
+:where(h1, h2, h3, p, dd) {
+  overflow-wrap: anywhere;
+}
+.prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prose :where(iframe, video, img, figure) {
+  max-width: 100%;
+}
+.prose :where(pre, table) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose table {
+  display: block;
 }
 
 /* nav {
@@ -230,7 +256,7 @@ main {
   min-height: 100svh;
   position: relative;
   display: grid;
-  grid-template-columns: 47% 53%;
+  grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
   align-items: center;
   padding: 110px 5vw 60px;
   background:
@@ -725,7 +751,7 @@ footer > p {
   color: #8e8476;
 }
 footer h2 {
-  font: 400 clamp(65px, 11vw, 170px)/0.75 var(--display);
+  font: 400 clamp(40px, 11vw, 170px)/0.95 var(--display);
   letter-spacing: -0.05em;
   color: #181715;
   margin: 50px 0 90px;
@@ -773,6 +799,7 @@ footer > div {
     width: 85%;
     height: 65%;
     opacity: 0.55;
+    pointer-events: none;
   }
   .templeList article {
     grid-template-columns: 1fr;
@@ -832,7 +859,7 @@ footer > div {
     padding: 0;
   }
   .templeImage {
-    height: 62vh;
+    height: clamp(260px, 65svh, 570px);
     max-height: 570px;
   }
   .copy,
@@ -847,7 +874,8 @@ footer > div {
 /* Voyage Page Styles */
 .voyage-voyage {
   position: relative;
-  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: clip;
   background: #020604;
 }
 .voyage-world {
@@ -1148,7 +1176,7 @@ footer > div {
 .returnTemple,
 .return-temple {
   background: #050301;
-  overflow: hidden;
+  overflow: clip;
 }
 .templeMark,
 .return-temple-mark {
@@ -1260,8 +1288,7 @@ footer > div {
 }
 .chamber,
 .return-chamber {
-  height: 100vh;
-  min-height: 900px;
+  min-height: 100svh;
   position: relative;
   display: flex;
   align-items: center;
@@ -1327,14 +1354,20 @@ footer > div {
   color: #a47a3c;
 }
 .chamberCopy h1 {
-  font:
+  /* font:
     400 clamp(115px, 18vw, 285px)/0.65 "Cormorant Garamond",
+    serif; */
+  font:
+    400 clamp(70px, 12vw, 190px)/0.75 "Cormorant Garamond",
     serif;
   letter-spacing: -0.065em;
+  white-space: nowrap;
+  overflow-wrap: normal;
   margin: 35px 0;
   color: #e4bd79;
   text-shadow: 0 10px 50px #a9621630;
 }
+
 .chamberCopy p {
   font:
     400 clamp(42px, 5vw, 74px)/0.92 "Cormorant Garamond",
@@ -1376,6 +1409,9 @@ footer > div {
 .return-alchemy {
   height: 180vh;
   position: relative;
+  z-index: 0;
+  isolation: isolate;
+  overflow: clip;
   background:
     radial-gradient(circle at 50% 50%, #4b260b4f, transparent 28%), #030201;
 }
@@ -1383,8 +1419,14 @@ footer > div {
 .return-alchemyWorld {
   position: sticky;
   top: 0;
-  width: 100vw;
+  z-index: 0;
+  width: 100%;
   height: 100vh;
+}
+.return-alchemyWorld canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .alchemyCopy,
 .return-alchemyCopy {
@@ -1427,13 +1469,28 @@ footer > div {
 }
 .mirrorChapter,
 .return-mirror-chapter {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
   min-height: 110vh;
   padding: 12vh 7vw;
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   align-items: center;
   gap: 5vw;
   background: linear-gradient(120deg, #050301, #0c0703);
+}
+.return-mirrorArtwork {
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+.return-mirrorImage {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  object-fit: contain;
 }
 .mirrorCopy,
 .return-mirrorCopy,
@@ -1448,7 +1505,7 @@ footer > div {
 .pleatTitle h2,
 .privateCopy h2 {
   font:
-    400 clamp(65px, 7vw, 110px)/0.84 "Cormorant Garamond",
+    400 clamp(48px, 5vw, 80px)/0.9 "Cormorant Garamond",
     serif;
   margin: 20px 0;
   color: #ddc8a3;
@@ -1588,7 +1645,7 @@ footer > div {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
   align-items: center;
-  padding: 10vh 7vw;
+  padding: 10vh 6vw;
   background:
     radial-gradient(circle at 32% 50%, #6c3b0e40, transparent 30%), #050301;
 }
@@ -1858,9 +1915,15 @@ footer > div {
   color: #6e5738;
 }
 [data-reveal] {
-  opacity: 0;
-  transform: translateY(36px);
-  transition: 1.15s ease;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+@media (min-width: 851px) and (prefers-reduced-motion: no-preference) {
+  [data-reveal].return-reveal-pending {
+    opacity: 0;
+    transform: translateY(36px);
+  }
 }
 [data-reveal].seen,
 [data-reveal].return-seen {
@@ -1890,7 +1953,7 @@ footer > div {
     width: 100%;
   }
   .chamberCopy h1 {
-    font-size: 29vw;
+    font-size: clamp(48px, 20vw, 170px);
   }
   .chamberCopy p {
     font-size: 11vw;
@@ -1903,6 +1966,15 @@ footer > div {
   .mirrorChapter,
   .privateDoor {
     grid-template-columns: 1fr;
+  }
+  .return-mirror-chapter {
+    min-height: 0;
+    gap: 32px;
+    padding: 64px 7vw;
+  }
+  .return-mirrorCopy h2 {
+    font-size: clamp(36px, 8vw, 56px);
+    line-height: 1.05;
   }
   .goldenMirror {
     height: 62vh;
@@ -1943,7 +2015,7 @@ footer > div {
   background: #f6f5ef;
   color: #1b211f;
   font-family: Manrope, Arial, sans-serif;
-  overflow: hidden;
+  overflow: clip;
 }
 .purity-exitMark {
   position: fixed;
@@ -2473,6 +2545,8 @@ footer > div {
     opacity: 0.8;
   }
   .purity-arrival {
+    height: auto;
+    min-height: 100svh;
     align-items: flex-start;
     padding-top: 14vh;
   }
@@ -3538,7 +3612,8 @@ a:focus-visible {
 }
 @media (max-width: 900px) {
   .remember-hero {
-    min-height: 750px;
+    height: auto;
+    min-height: max(640px, 100svh);
   }
   .remember-hero-content {
     left: 6%;
@@ -3596,7 +3671,7 @@ a:focus-visible {
     display: none;
   }
   .remember-hero h1 {
-    font-size: clamp(75px, 17vw, 110px);
+    font-size: clamp(48px, 14vw, 84px);
   }
   .remember-hero-desc {
     font-size: 12px;
@@ -3612,7 +3687,7 @@ a:focus-visible {
     padding: 90px 6%;
   }
   .remember-collection h2 {
-    font-size: 66px;
+    font-size: clamp(40px, 10vw, 66px);
   }
   .remember-course-grid {
     grid-template-columns: 1fr;
@@ -3623,7 +3698,7 @@ a:focus-visible {
     height: 590px;
   }
   .remember-card-body h3 {
-    font-size: 65px;
+    font-size: clamp(38px, 10vw, 65px);
   }
   .remember-filter-row {
     gap: 16px;
@@ -3632,16 +3707,117 @@ a:focus-visible {
     font-size: 10px;
   }
   .remember-experience h2 {
-    font-size: 75px;
+    font-size: clamp(42px, 11vw, 75px);
   }
   .remember-statement h2 {
-    font-size: 65px;
+    font-size: clamp(40px, 10vw, 65px);
   }
   .remember-invitation h2 {
-    font-size: 72px;
+    font-size: clamp(40px, 11vw, 72px);
   }
   .remember-invitation-bottom span:last-child {
     display: none;
+  }
+}
+@media (max-width: 850px) {
+  .hero {
+    min-height: min(760px, 100svh);
+    padding: 64px 6vw 88px;
+  }
+  .hero h1 {
+    font-size: clamp(42px, 9vw, 76px);
+    line-height: 0.98;
+  }
+  .temples {
+    padding: 80px 6vw;
+  }
+  .temples h2,
+  .journey h2 {
+    font-size: clamp(40px, 9vw, 72px);
+    line-height: 1;
+  }
+  .temples header {
+    margin-bottom: 48px;
+  }
+  .templeList {
+    gap: 32px;
+  }
+  .copy h3 {
+    font-size: clamp(36px, 8vw, 62px);
+  }
+  .quote {
+    min-height: 70svh;
+    padding: 64px 6vw;
+  }
+  .quote blockquote {
+    font-size: clamp(30px, 6.5vw, 54px);
+    line-height: 1.1;
+  }
+  footer {
+    padding: 64px 6vw 28px;
+  }
+  footer h2 {
+    margin: 32px 0 48px;
+  }
+  .voyage-story .voyage-chapter {
+    display: grid;
+    align-content: center;
+    min-height: 100svh;
+    padding: 80px 6vw;
+  }
+  .voyage-chapter .voyage-copy {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+    opacity: 1;
+  }
+  .voyage-orbitWords {
+    display: none;
+  }
+  .voyage-copy h1,
+  .voyage-copy h2 {
+    font-size: clamp(40px, 9vw, 76px);
+    line-height: 1;
+  }
+  .voyage-copy .voyage-bigQuote {
+    font-size: clamp(32px, 7vw, 54px) !important;
+    line-height: 1.1 !important;
+  }
+  .return-alchemyCopy p {
+    font-size: clamp(32px, 7vw, 60px);
+    line-height: 1;
+  }
+  .return-invitation {
+    height: auto;
+    min-height: 100svh;
+    padding: 64px 6vw;
+  }
+  .return-invitation > small {
+    margin-top: 0;
+  }
+  .purity-veilText b {
+    font-size: clamp(30px, 9vw, 64px);
+  }
+  .remember-modal-content h2 {
+    font-size: clamp(36px, 8vw, 64px);
+  }
+  .remember-modal-meta {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 767px) and (pointer: coarse) {
+  :where(button, [role="button"], [data-slot="button"]) {
+    min-height: 44px;
+  }
+  :where(button:has(> svg:only-child)) {
+    min-width: 44px;
+  }
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3655,5 +3831,9 @@ a:focus-visible {
   .remember-reveal {
     opacity: 1;
     translate: none;
+  }
+  .voyage-copy,
+  .voyage-orbitWords span {
+    opacity: 1;
   }
 }

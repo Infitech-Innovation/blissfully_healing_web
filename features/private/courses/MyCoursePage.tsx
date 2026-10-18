@@ -93,13 +93,13 @@ export default function MyCoursePage() {
 
         {/* Conditional Layout Engine */}
         {isLoading ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {Array.from({ length: 3 }).map((_, index) => (
               <MyCourseCardSkeleton key={`skeleton-${index}`} />
             ))}
           </div>
         ) : visibleEnrollments.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visibleEnrollments.map((course) => (
               <MyCourseCard key={course.id} course={course} />
             ))}

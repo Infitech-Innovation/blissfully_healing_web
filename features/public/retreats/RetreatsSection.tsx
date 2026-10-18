@@ -42,7 +42,7 @@ export function RetreatsSection() {
           </div>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {stays?.map((stay) => (
             <article
               key={stay.title}

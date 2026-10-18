@@ -1,116 +1,102 @@
-import styles from "@/styles/blogs.module.css";
+import { Crown, Feather } from "lucide-react";
+import { CornerFlourish } from "@/features/public/ebooks/LibraryCard";
+import styles from "@/features/public/ebooks/LibraryCard.module.css";
 
 const skeletonCategories = ["w-24", "w-20", "w-28", "w-24"];
-const skeletonCards = [1, 2, 3];
+const skeletonCards = [1, 2, 3, 4, 5, 6];
+const fontDisplay = "font-[family-name:var(--font-moriah-riona)]";
 
 function SkeletonBlock({ className }: { className: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-md bg-[#e7d9cb] ${className}`}
+      className={`max-w-full animate-pulse rounded-md bg-[#29241b] motion-reduce:animate-none ${className}`}
     />
   );
 }
 
-function MobileBlogSkeletonCard() {
+function BlogSkeletonCard() {
   return (
-    <div className="flex flex-col rounded-2xl border border-[#ede5db] bg-white p-4">
-      <SkeletonBlock className="h-[240px] rounded-lg sm:h-[260px]" />
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <SkeletonBlock className="h-7 w-11/12" />
-        <SkeletonBlock className="h-7 w-8/12" />
-        <div className="space-y-2">
-          <SkeletonBlock className="h-3.5 w-full" />
-          <SkeletonBlock className="h-3.5 w-10/12" />
-          <SkeletonBlock className="h-3.5 w-7/12" />
+    <article className={styles.card} aria-hidden="true">
+      <div className={styles.badge}><Crown size={44} strokeWidth={1.4} /></div>
+      <CornerFlourish className={styles.topLeft} />
+      <CornerFlourish className={styles.topRight} />
+      <CornerFlourish className={styles.bottomLeft} />
+      <CornerFlourish className={styles.bottomRight} />
+      <SkeletonBlock className={styles.productImage} />
+      <div className={styles.content}>
+        <div className="mb-2 w-full space-y-2">
+          <SkeletonBlock className="mx-auto h-7 w-11/12" />
+          <SkeletonBlock className="mx-auto h-7 w-8/12" />
         </div>
-        <SkeletonBlock className="mt-1 h-4 w-24" />
+        <SkeletonBlock className="h-[17px] w-28" />
+        <div className={styles.divider}><Crown size={26} strokeWidth={1.4} /></div>
+        <div className="mb-5 w-full space-y-3">
+          <SkeletonBlock className="h-5 w-full" />
+          <SkeletonBlock className="mx-auto h-5 w-11/12" />
+          <SkeletonBlock className="mx-auto h-5 w-8/12" />
+        </div>
+        <div className={`${styles.button} mt-auto`}><SkeletonBlock className="h-4 w-full" /></div>
       </div>
-    </div>
-  );
-}
-
-function DesktopBlogSkeletonCard() {
-  return (
-    <div className="flex flex-row rounded-2xl border border-[#ede5db] bg-white p-4">
-      <SkeletonBlock className="h-[240px] w-[420px] shrink-0 rounded-lg" />
-      <div className="flex min-w-0 flex-1 flex-col justify-between gap-3 p-7">
-        <div className="space-y-3">
-          <SkeletonBlock className="h-8 w-11/12" />
-          <SkeletonBlock className="h-8 w-7/12" />
-        </div>
-        <div className="space-y-2">
-          <SkeletonBlock className="h-3.5 w-full" />
-          <SkeletonBlock className="h-3.5 w-11/12" />
-          <SkeletonBlock className="h-3.5 w-8/12" />
-        </div>
-        <SkeletonBlock className="h-4 w-24" />
-      </div>
-    </div>
+    </article>
   );
 }
 
 export function BlogSectionSkeleton() {
   return (
-    <section
-      className={`${styles.blogSection} min-h-screen bg-[#faf5ef] py-10 lg:py-14`}
+    <main
+      className="min-h-screen bg-[#050505] text-[#f1eadf]"
+      role="status"
       aria-label="Loading blogs"
       aria-busy="true"
     >
-      <div className="mx-auto max-w-[1200px] px-5 lg:px-10">
-        <div className="mb-10 lg:mb-12">
-          <h2 className={styles.bannerTitle}>
-            Insights for{" "}
-            <span className={styles.bannerTitleSubText}>Mindful Living</span>
-          </h2>
-        </div>
-
-        <div className="lg:hidden">
-          <div className="mb-6">
-            <p className="mb-3 text-2xl font-semibold uppercase tracking-widest text-[#2d1a0e]">
+      <section className="bg-[radial-gradient(circle_at_24%_20%,rgba(198,161,91,0.16),transparent_24rem),linear-gradient(#050505,#0b0907)] px-4 py-14 text-white sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="max-w-4xl">
+            <p className="mb-4 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#dac69c]">
+              <Feather className="size-4" aria-hidden="true" />
+              Healing Journal
+            </p>
+            <h1 className={`${fontDisplay} text-[clamp(3.2rem,6vw,6.2rem)] font-normal leading-[0.86]`}>
+              Readings for return.
+            </h1>
+            <p className="mt-5 max-w-2xl text-sm leading-7 text-[#d5ccbf] sm:text-base">
+              Articles, reflections, and practice notes for emotional care,
+              spiritual reconnection, and the quiet work of becoming whole.
+            </p>
+          </div>
+          <div className="mt-8">
+            <p className="mb-3 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-[#dac69c]/80">
               Explore Topics
             </p>
             <div className="flex flex-wrap gap-2">
               {skeletonCategories.map((width, index) => (
                 <SkeletonBlock
                   key={`${width}-${index}`}
-                  className={`h-8 rounded-full ${width}`}
+                  className={`h-9 rounded-full ${width}`}
                 />
               ))}
             </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            {skeletonCards.slice(0, 2).map((item) => (
-              <MobileBlogSkeletonCard key={item} />
-            ))}
+            <SkeletonBlock className="mt-6 h-6 w-40" />
           </div>
         </div>
-
-        <div className="hidden items-start gap-10 lg:flex">
-          <aside className="sticky top-24 w-52 shrink-0 self-start">
-            <p className="mb-5 text-lg font-semibold uppercase tracking-widest text-[#2d1a0e]">
-              Explore Topics
-            </p>
-            <div className="flex flex-col gap-2">
-              {skeletonCategories.map((width, index) => (
-                <SkeletonBlock
-                  key={`${width}-${index}`}
-                  className={`h-11 rounded-xl ${width}`}
-                />
-              ))}
+      </section>
+      <section className="px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#c6a15b]">Journal Library</p>
+              <h2 className={`${fontDisplay} mt-2 text-[clamp(2.8rem,5vw,5rem)] font-normal leading-[0.92] text-[#f1eadf]`}>
+                Explore the latest reflections.
+              </h2>
             </div>
-          </aside>
-
-          <div className="min-w-0 flex-1">
-            <div className="flex flex-col gap-4">
-              {skeletonCards.map((item) => (
-                <DesktopBlogSkeletonCard key={item} />
-              ))}
-            </div>
+            <SkeletonBlock className="h-10 w-28 rounded-full" />
+          </div>
+          <div className={`${styles.collection} mx-auto max-w-[82rem]`}>
+            {skeletonCards.map((item) => <BlogSkeletonCard key={item} />)}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
   );
 }

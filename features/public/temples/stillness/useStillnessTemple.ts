@@ -11,10 +11,13 @@ export function useStillnessTempleEffects({
   audioRef: RefObject<HTMLAudioElement | null>;
 }) {
   useEffect(() => {
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
       duration: quiet ? 2.15 : 1.25,
       smoothWheel: true,
       wheelMultiplier: quiet ? 0.55 : 0.9,
+      syncTouch: false,
+      anchors: { offset: -112 },
     });
     let frame = 0;
     const raf = (time: number) => {

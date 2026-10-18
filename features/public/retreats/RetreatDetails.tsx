@@ -162,7 +162,7 @@ export function RetreatDetailView({ retreat }: RetreatDetailViewProps) {
                     </div>
 
                     {/* Action/Booking Panel */}
-                    <aside className="rounded-[8px] border border-[#eadfd4] bg-white p-6 shadow-[0_18px_45px_rgba(63,52,44,0.08)] lg:sticky lg:top-6">
+                    <aside className="rounded-[8px] border border-[#eadfd4] bg-white p-6 shadow-[0_18px_45px_rgba(63,52,44,0.08)] lg:sticky lg:top-28">
                         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8f6249]">
                             Reserve Your Place
                         </p>

@@ -14,7 +14,8 @@ const temples = [
 
 export default function TempleSectionPage() {
   useEffect(() => {
-    const lenis = new Lenis({ duration: 1.5, smoothWheel: true });
+    if (window.matchMedia("(pointer: coarse), (prefers-reduced-motion: reduce)").matches) return;
+    const lenis = new Lenis({ duration: 1.1, smoothWheel: true, syncTouch: false, anchors: { offset: -112 } });
     let frame = 0;
     const raf = (time: number) => {
       lenis.raf(time);
@@ -28,7 +29,7 @@ export default function TempleSectionPage() {
   }, []);
 
   return (
-    <main>
+    <div>
       {/* NEW IMAGE-LED TEMPLES ON VISIBLE SILK */}
       <section id="temples" className="temples">
         <div className="silkLight silkLight1" />
@@ -67,6 +68,6 @@ export default function TempleSectionPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }

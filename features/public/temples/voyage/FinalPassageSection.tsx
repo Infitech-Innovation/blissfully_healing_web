@@ -20,7 +20,7 @@ export function VoyagePassageSection() {
       >
         <p className={eyebrowClass}>The voyage continues</p>
         <h2
-          className={`${fontDisplay} text-white my-4 mb-[1.8rem] text-[clamp(4rem,7vw,7.5rem)] font-normal leading-[0.85]`}
+          className={`${fontDisplay} text-white my-4 mb-[1.8rem] text-[clamp(2.5rem,7vw,7.5rem)] font-normal leading-[1]`}
         >
           You may return to the same life{" "}
           <em className="block font-normal text-[#f1d79b]">

@@ -76,7 +76,7 @@ export default function Pagination({
 
   return (
     <nav
-      className={cn("mt-10 flex items-center justify-center gap-2", className)}
+      className={cn("mt-10 flex flex-wrap items-center justify-center gap-2", className)}
       aria-label="Pagination"
     >
       <button
@@ -89,7 +89,7 @@ export default function Pagination({
         <ChevronLeft className="h-4 w-4" />
       </button>
 
-      <div className="flex items-center gap-1">
+      <div className="flex max-w-full flex-wrap items-center justify-center gap-1">
         {pageItems.map((item) =>
           typeof item === "number" ? (
             <button

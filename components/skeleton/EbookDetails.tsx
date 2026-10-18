@@ -1,7 +1,10 @@
+import { Crown } from "lucide-react";
+import styles from "@/features/public/ebooks/EbookDetailsView.module.css";
+
 export default function EbookDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-black px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto max-w-5xl animate-pulse motion-reduce:animate-none">
+    <div className={`${styles.details} min-h-screen bg-black px-4 py-10 sm:px-6 lg:px-8`} role="status" aria-label="Loading book details" aria-busy="true">
+      <div className="mx-auto max-w-5xl animate-pulse motion-reduce:animate-none" aria-hidden="true">
         
         {/* Navigation Breadcrumb Bar Skeleton */}
         <div className="mb-8 h-4 w-32 rounded bg-[#29241b]" />
@@ -12,13 +15,14 @@ export default function EbookDetailSkeleton() {
           {/* Left Column: Visual Book Profile Cover Sticky Anchor */}
           <div className="md:col-span-1">
             <div className="sticky top-28 flex flex-col items-center">
-              <div className="relative aspect-[3/4] w-full max-w-[280px] rounded-[8px] bg-[#29241b] md:max-w-none" />
+              <div className={styles.badge}><Crown size={34} strokeWidth={1.4} /></div>
+              <div className={`${styles.coverFrame} relative aspect-[3/4] w-full max-w-[280px] overflow-hidden bg-[#29241b] md:max-w-none`} />
             </div>
           </div>
 
           {/* Right Column: Information Cards */}
           <div className="flex flex-col md:col-span-2">
-            <div className="flex flex-1 flex-col rounded-[8px] border border-[#c7a05d] bg-[#0a0908] p-6 shadow-[0_18px_45px_rgba(63,52,44,0.06)] sm:p-8">
+            <div className={`${styles.frame} flex flex-1 flex-col rounded-[8px] p-6 sm:p-8`}>
               
               {/* Top Banner Asset Identifiers */}
               <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-[#c7a05d]/30 pb-5">

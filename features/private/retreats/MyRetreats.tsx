@@ -68,7 +68,7 @@ export function MyReatreatsSection() {
                 {isLoading ? (
                     <MyRetreatSkeleton />
                 ) : (myretreats?.length ?? 0) > 0 ? (
-                    <div className="grid grid-cols-1 gap-6 md:grid-cols-3 xl:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
                         {myretreats.map((retreat) => (
                             <RetreatCard key={retreat.id} price={0} retreat={retreat} onCancelClick={setActiveRetreatToCancel} />
                             // <RetreatCard key={retreat.id} retreat={retreat} price={retreat.price} onCancelClick={setActiveRetreatToCancel} />

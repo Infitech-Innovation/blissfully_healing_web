@@ -7,11 +7,6 @@ import AlchemyForms from "@/features/public/temples/return/AlchemyForms";
 import Image from "next/image";
 import { ReturnPassageSection } from "@/features/public/temples/return/FinalPassageSection";
 
-// export const metadata: Metadata = createMetadata({
-//     title: "Temple of Return",
-//     description: "Explore the Blissfully Healing Temple of Return.",
-//     path: "/temples/return",
-// });
 
 export default function ReturnPage() {
     return <main className="returnTemple return-temple">
@@ -22,7 +17,7 @@ export default function ReturnPage() {
                 <small>TEMPLE IV · RETURN</small>
                 <h1>RETURN</h1>
                 <p>There are places within you<br />that have always known<br /><em>the way home.</em></p>
-                <span>Alchemical love · radiance · golden intimacy</span>
+                {/* <span>Alchemical love · radiance · golden intimacy</span> */}
             </div>
             <div className="chamberLight return-chamberLight" />
             <div className="scrollLine return-scrollLine">ENTER THE CHAMBER ↓</div>
@@ -38,8 +33,8 @@ export default function ReturnPage() {
         <section className="mirrorChapter return-mirror-chapter" data-reveal>
             <div className="mirrorCopy return-mirrorCopy"><small>THE MIRROR</small><h2>What remains<br />when you stop<br /><em>performing?</em></h2><p>No answer is required. Stay long enough to notice what appears when the surface becomes quiet.</p></div>
             {/* <GoldenMirror /> */}
-            <div>
-                <Image src="/images/mirrorimg.png" alt="Mirror Image" width={500} height={400} className="mirrorImage return-mirrorImage" />
+            <div className="return-mirrorArtwork">
+                <Image src="/images/mirrorimg.png" alt="Mirror Image" width={500} height={400} sizes="(max-width: 850px) 86vw, 50vw" className="mirrorImage return-mirrorImage" />
             </div>
         </section>
 

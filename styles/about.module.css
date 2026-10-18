@@ -14,7 +14,7 @@
 
 .ourStoryWrapper {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 80px;
   align-items: center;
 }
@@ -178,12 +178,12 @@
   }
 
   .ourStoryLgImageBlock {
-    height: 440px;
+    height: clamp(280px, 95vw, 440px);
   }
 
   .ourStorySmImageBlock {
     width: 46%;
-    height: 190px;
+    height: clamp(140px, 44vw, 190px);
     bottom: -20px;
   }
 

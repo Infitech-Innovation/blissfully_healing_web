@@ -22,13 +22,10 @@ export default function LibrarySection() {
     const featuredEBooks = featuredEBookData?.results ?? EMPTY_EBOOKS;
     const pageSize = getPaginationPageSize(eBooksData, page, eBooks.length);
 
-    if (isLoading) {
-        return <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16"><LibraryCardSkeleton /></div>;
-    }
     return (
         <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-16">
             <LibraryHero ebooks={featuredEBooks} />
-            <LibraryCard library={eBooks} />
+            {isLoading ? <LibraryCardSkeleton /> : <LibraryCard library={eBooks} />}
             <Pagination
                 currentPage={page}
                 totalItems={eBooksData?.count ?? eBooks.length}

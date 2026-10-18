@@ -1,9 +1,9 @@
 export function MyRetreatSkeleton() {
   return (
-    <section className="bg-[#fffaf6] px-6 py-24 animate-pulse">
+    <section className="animate-pulse bg-[#fffaf6] motion-reduce:animate-none" role="status" aria-label="Loading your retreats" aria-busy="true">
       <div className="mx-auto max-w-7xl">
         {/* Grid matching your 3-column layout */}
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3" aria-hidden="true">
           {[...Array(3)].map((_, index) => (
             <article
               key={index}

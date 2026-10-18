@@ -2,7 +2,7 @@ function SkeletonBlock({ className }: { className: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`animate-pulse rounded-md bg-[#e7d9cb] ${className}`}
+      className={`max-w-full animate-pulse rounded-md bg-[#e7d9cb] motion-reduce:animate-none ${className}`}
     />
   );
 }
@@ -42,8 +42,8 @@ export function BlogDetailsSkeleton() {
       aria-label="Loading blog details"
       aria-busy="true"
     >
-      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 md:grid-cols-[260px_1fr] md:gap-16 md:px-10 md:py-16">
-        <aside className="space-y-5 md:sticky md:top-24 md:self-start">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 md:px-10 md:py-16">
+        <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
           <SidebarCardSkeleton />
           <SidebarCardSkeleton author />
         </aside>

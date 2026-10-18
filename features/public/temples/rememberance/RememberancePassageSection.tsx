@@ -35,7 +35,7 @@ export function RememberancePassageSection() {
         <h2
           className={cn(
             fontDisplay,
-            "my-4 mb-[1.8rem] text-[clamp(4rem,7vw,7.5rem)] font-normal leading-[0.85] text-white"
+            "my-4 mb-[1.8rem] text-[clamp(2.5rem,7vw,7.5rem)] font-normal leading-[1] text-white"
           )}
         >
           Your next chapter

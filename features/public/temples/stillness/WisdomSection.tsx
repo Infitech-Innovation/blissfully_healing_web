@@ -8,7 +8,7 @@ export function WisdomSection({ quoteIndex }: { quoteIndex: number }) {
       <p className={eyebrowClass}>Living Wisdom</p>
       <AnimatePresence mode="wait">
         <motion.blockquote
-          className={`${fontDisplay} mx-auto my-6 max-w-[70rem] text-[clamp(4rem,8vw,9rem)] font-normal leading-[0.82] tracking-[-0.045em] max-[620px]:text-[4.4rem]`}
+          className={`${fontDisplay} mx-auto my-6 max-w-[70rem] text-[clamp(2.5rem,8vw,9rem)] font-normal leading-[1.05] tracking-[-0.045em]`}
           key={quotes[quoteIndex]}
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}

@@ -15,7 +15,7 @@ export default function DashboardShell({
   useProfile();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-background">
+    <div className="flex h-dvh overflow-hidden bg-background">
       <div className="fixed">
         <Sidebar
           collapsed={collapsed}
@@ -31,7 +31,7 @@ export default function DashboardShell({
         }`}
       >
         <Topbar onMenuClick={() => setMobileOpen((open) => !open)} />
-        <main className="flex-1 overflow-y-auto">{children}</main>
+        <main className="min-h-0 flex-1 overflow-y-auto overscroll-y-contain">{children}</main>
       </div>
     </div>
   );

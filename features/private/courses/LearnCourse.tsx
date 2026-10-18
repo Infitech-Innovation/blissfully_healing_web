@@ -304,7 +304,7 @@ export default function CourseLearningPage({ id }: PageProps) {
           </footer>
         </main>
 
-        <aside className="max-h-[calc(100vh-64px)] w-full shrink-0 space-y-4 overflow-y-auto bg-white p-4 sm:p-6 lg:sticky lg:top-16 lg:w-[360px] lg:bg-white/40 lg:p-8">
+        <aside className="w-full shrink-0 space-y-4 bg-white p-4 sm:p-6 lg:sticky lg:top-16 lg:max-h-[calc(100dvh-64px)] lg:w-[360px] lg:overflow-y-auto lg:bg-white/40 lg:p-8">
           <div>
             <h2 className="font-serif text-lg font-semibold text-[#2f251f]">
               Curriculum

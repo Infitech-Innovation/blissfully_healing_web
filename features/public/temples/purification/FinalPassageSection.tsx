@@ -26,7 +26,7 @@ export function PurificationPassageSection() {
         </p>
 
         <h2
-          className={`${fontDisplay} my-4 mb-[1.8rem] text-[clamp(3.5rem,7vw,7.5rem)] font-normal leading-[0.85] text-[#829a95;]`}
+          className={`${fontDisplay} my-4 mb-[1.8rem] text-[clamp(2.5rem,7vw,7.5rem)] font-normal leading-[1] text-[#829a95;]`}
         >
           Release what no longer needs
           <em className="block font-normal text-[]">

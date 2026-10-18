@@ -8,16 +8,30 @@ type LibraryProps = { library: EBookList[] };
 
 export function LibraryCardSkeleton() {
     return (
-        <div className={styles.collection} role="status" aria-label="Loading books">
+        <div className={styles.collection} role="status" aria-label="Loading books" aria-busy="true">
             {Array.from({ length: 6 }, (_, index) => (
                 <div key={index} className={styles.card} aria-hidden="true">
                     <div className={styles.badge}><Crown size={44} strokeWidth={1.4} /></div>
+                    <CornerFlourish className={styles.topLeft} />
+                    <CornerFlourish className={styles.topRight} />
+                    <CornerFlourish className={styles.bottomLeft} />
+                    <CornerFlourish className={styles.bottomRight} />
                     <div className={`${styles.productImage} ${styles.skeleton}`} />
                     <div className={styles.content}>
-                        <div className={styles.skeleton} style={{ width: "80%", height: 36, marginBottom: 16 }} />
-                        <div className={styles.skeleton} style={{ width: "50%", height: 20, marginBottom: 24 }} />
-                        <div className={styles.skeleton} style={{ width: "100%", height: 80, marginBottom: 28 }} />
-                        <div className={styles.skeleton} style={{ width: "70%", height: 55 }} />
+                        <div className={`${styles.title} ${styles.skeleton}`} style={{ width: "85%", height: 64 }} />
+                        <div className={`${styles.subtitle} ${styles.skeleton}`} style={{ width: "50%", height: 17 }} />
+                        <div className={styles.divider}><Crown size={26} strokeWidth={1.4} /></div>
+                        <div className={`${styles.author} ${styles.skeleton}`} style={{ width: "65%", height: 23 }} />
+                        <div className={`${styles.price} ${styles.skeleton}`} style={{ width: "40%", height: 26 }} />
+                        <dl className={styles.specs}>
+                            {[{ label: "Format", icon: FileText }, { label: "Pages", icon: BookOpen }, { label: "Size", icon: HardDrive }].map(({ label, icon: Icon }) => (
+                                <div key={label} className={styles.spec}>
+                                    <dt><Icon /><span>{label}</span></dt>
+                                    <dd className={styles.skeleton} style={{ height: 19 }} />
+                                </div>
+                            ))}
+                        </dl>
+                        <div className={styles.button}><div className={styles.skeleton} style={{ width: "70%", height: 16 }} /></div>
                     </div>
                 </div>
             ))}

@@ -104,7 +104,7 @@ export default function CourseSection() {
         </div>
 
         {visibleCourses.length > 0 ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
             {visibleCourses.map((course) => (
               <CourseCard key={course.id} course={course} />
             ))}

@@ -113,8 +113,8 @@ export default function BlogDetailsPage({ slug }: Props) {
         </div>
       </section> */}
 
-      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 md:grid-cols-[260px_1fr] md:gap-16 md:px-10 md:py-16">
-        <aside className="space-y-5 md:sticky md:top-24 md:self-start">
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-16 md:px-10 md:py-16">
+        <aside className="space-y-5 lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-xl border  border-[#e8d9cc] bg-white p-6">
             <h2 className="mb-4 font-serif text-lg font-semibold">Insights</h2>
             <SidebarItem label="Category" value={blog.category?.name} />

@@ -1,9 +1,11 @@
 import type { CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { createPortal } from "react-dom";
 import { ArrowRight, Play, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useDialogScrollLock } from "@/hooks/useDialogScrollLock";
 import { reflectionStyles, reflections, type Reflection } from "./data";
 import { eyebrowClass, fontDisplay, textLinkClass } from "./styles";
 
@@ -142,7 +144,9 @@ function ReflectionModal({
   onClose: () => void;
   onNext: () => void;
 }) {
-  return (
+  useDialogScrollLock(onClose);
+
+  return createPortal(
     <motion.div
       className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6 md:p-10"
       initial={{ opacity: 0 }}
@@ -151,7 +155,8 @@ function ReflectionModal({
     >
       <div className="absolute inset-0" onClick={onClose} />
       <motion.article
-        className="relative z-10 flex h-full max-h-[85vh] w-full max-w-[1240px] flex-col overflow-hidden rounded-xl bg-[#f6efe2] shadow-2xl md:flex-row"
+        className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-[1240px] flex-col overflow-y-auto overscroll-contain rounded-xl bg-[#f6efe2] shadow-2xl md:h-[85dvh] md:flex-row md:overflow-hidden"
+        data-lenis-prevent
         initial={{ opacity: 0, y: 32, scale: 0.98 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -161,7 +166,7 @@ function ReflectionModal({
         aria-modal="true"
         aria-labelledby="reflection-title"
       >
-        <div className="relative h-64 w-full bg-black md:h-full md:w-[68%]">
+        <div className="relative aspect-video w-full shrink-0 bg-black md:aspect-auto md:h-full md:w-[60%] lg:w-[68%]">
           <iframe
             className="h-full w-full border-0"
             title={reflection.title}
@@ -172,7 +177,7 @@ function ReflectionModal({
           />
         </div>
 
-        <div className="flex flex-1 flex-col justify-between p-8 text-[#1f1710] md:p-12">
+        <div className="flex min-w-0 flex-1 flex-col justify-between p-6 text-[#1f1710] md:min-h-0 md:overflow-y-auto md:p-8 lg:p-12">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#9f7431]">
               Reflection Pool
@@ -219,6 +224,7 @@ function ReflectionModal({
           </button>
         </div>
       </motion.article>
-    </motion.div>
+    </motion.div>,
+    document.body
   );
 }
