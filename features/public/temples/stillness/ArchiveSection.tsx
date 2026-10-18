@@ -1,7 +1,10 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Crown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { CornerFlourish } from "@/features/public/ebooks/LibraryCard";
+import styles from "@/features/public/ebooks/LibraryCard.module.css";
 import { writings } from "./data";
 import { eyebrowClass, fontDisplay } from "./styles";
 
@@ -17,34 +20,36 @@ export function ArchiveSection() {
         </h2>
       </div>
 
-      <div className="mx-auto grid max-w-[82rem] grid-cols-3 gap-[clamp(1.4rem,3vw,3.5rem)] max-[900px]:max-w-[34rem] max-[900px]:grid-cols-1">
+      <div className={`${styles.collection} mx-auto max-w-[82rem]`}>
         {writings.map((item, index) => (
           <motion.article
-            className="relative min-h-[33rem] bg-[radial-gradient(circle_at_50%_10%,rgba(255,255,255,0.55),transparent_16rem),linear-gradient(145deg,#d8bd85,#f0deb8_53%,#b58f54)] px-[2.2rem] pb-12 pt-[4.5rem] text-[#271a0d] shadow-[0_25px_70px_rgba(0,0,0,0.36)] [clip-path:polygon(6%_0,94%_0,100%_5%,98%_94%,93%_100%,7%_98%,0_93%,2%_6%)]"
+            className={`${styles.card} min-h-[33rem]`}
             key={item.title}
             initial={{ opacity: 0, y: 70, rotate: index - 1 }}
             whileInView={{ opacity: 1, y: 0 }}
             whileHover={{ y: -15, rotate: 0 }}
             viewport={{ once: true }}
           >
-            <span className="absolute left-1/2 top-[3.2rem] grid aspect-square w-[3.2rem] -translate-x-1/2 place-items-center rounded-full bg-[#6a2b18] text-[#f0d6a0] shadow-[0_0_0_0.35rem_rgba(106,43,24,0.16)]">
-              <Sparkles className="size-4" />
-            </span>
-            <small className="mt-[3.2rem] block text-[0.58rem] uppercase tracking-[0.18em] text-[#765222]">
-              {item.category}
-            </small>
-            <h3
-              className={`${fontDisplay} my-4 mb-[1.3rem] text-[2.55rem] font-medium leading-[0.95]`}
-            >
-              {item.title}
-            </h3>
-            <p className="leading-[1.8] text-[#5f4528]">{item.excerpt}</p>
-            <a
-              className="absolute bottom-[2.4rem] left-[2.2rem] border-b border-[#6541178c] pb-1.5 text-[0.61rem] uppercase tracking-[0.16em] text-[#654117]"
-              href="#"
-            >
-              Unfold the Manuscript
-            </a>
+            <div className={styles.backdrop} aria-hidden="true">
+              <Image src={item.image} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" />
+            </div>
+            <div className={styles.badge} aria-hidden="true"><Crown size={44} strokeWidth={1.4} /></div>
+            <CornerFlourish className={styles.topLeft} />
+            <CornerFlourish className={styles.topRight} />
+            <CornerFlourish className={styles.bottomLeft} />
+            <CornerFlourish className={styles.bottomRight} />
+            <div className={styles.productImage}>
+              <Image src={item.image} alt={item.title} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className={styles.cover} />
+            </div>
+            <div className={styles.content}>
+              <h3 className={styles.title}>{item.title}</h3>
+              <p className={styles.subtitle}>{item.category}</p>
+              <div className={styles.divider} aria-hidden="true"><Crown size={26} strokeWidth={1.4} /></div>
+              <p className="mb-7 leading-[1.8]">{item.excerpt}</p>
+              <a className={`${styles.button} mt-auto`} href="#">
+                Read Article <ArrowRight size={25} aria-hidden="true" />
+              </a>
+            </div>
           </motion.article>
         ))}
       </div>

@@ -580,16 +580,28 @@ main {
   color: #756d62;
 }
 .journey {
-  min-height: 100svh;
+  min-height: 0;
   position: relative;
   display: grid;
-  grid-template-columns: 52% 48%;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(24px, 3vw, 48px);
   align-items: center;
-  padding: 90px 7vw;
+  padding: 48px 7vw 48px 3vw;
   background:
     radial-gradient(circle at 28% 50%, #c49a5040, transparent 28%),
     linear-gradient(110deg, #6c4b20, #17110a 50%, #070605);
   isolation: isolate;
+}
+.journeyImage {
+  min-width: 0;
+}
+.journeyImage img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  object-position: left center;
 }
 .goldMist {
   position: absolute;
@@ -786,6 +798,11 @@ footer > div {
   }
   .journey {
     grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 40px 6vw;
+  }
+  .journeyImage img {
+    max-height: 260px;
   }
   .celestial {
     height: 48vh;

@@ -3,11 +3,13 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Feather, Search, Sparkles } from "lucide-react";
+import { ArrowRight, Clock, Crown, Feather, Search } from "lucide-react";
 import { useBlogs, useCategory } from "@/hooks/useBlogs";
 import { BlogCardItem } from "@/types/blogs.definations";
 import { BlogSectionSkeleton } from "./blogs_skeleton";
 import { cn } from "@/lib/utils";
+import { CornerFlourish } from "@/features/public/ebooks/LibraryCard";
+import styles from "@/features/public/ebooks/LibraryCard.module.css";
 
 const fontDisplay = "font-[family-name:var(--font-moriah-riona)]";
 
@@ -95,7 +97,7 @@ export default function BlogSection() {
 
       <section
         id="journal-library"
-        className="bg-[repeating-radial-gradient(ellipse_at_50%_100%,rgba(198,161,91,0.08)_0_1px,transparent_2px_24px),linear-gradient(#0b0907,#050505_62%)] px-4 py-14 sm:px-6 lg:px-8"
+        className="px-4 py-14 sm:px-6 lg:px-8"
       >
         <div className="mx-auto max-w-7xl">
           <div>
@@ -117,7 +119,7 @@ export default function BlogSection() {
             </div>
 
             {filtered.length > 0 ? (
-              <div className="mx-auto grid max-w-[82rem] grid-cols-3 gap-[clamp(1.4rem,3vw,3.5rem)] max-[900px]:max-w-[34rem] max-[900px]:grid-cols-1">
+              <div className={`${styles.collection} mx-auto max-w-[82rem]`}>
                 {filtered.map((blog, index) => (
                   <JournalCard key={blog.href} blog={blog} index={index} />
                 ))}
@@ -135,50 +137,46 @@ export default function BlogSection() {
 function JournalCard({ blog, index }: { blog: BlogCardItem; index: number }) {
   return (
     <article
-      className="group relative min-h-[39rem] bg-[radial-gradient(circle_at_50%_10%,rgba(255,255,255,0.55),transparent_16rem),linear-gradient(145deg,#d8bd85,#f0deb8_53%,#b58f54)] px-[2.2rem] pb-12 pt-[4.5rem] text-[#271a0d] shadow-[0_25px_70px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-3 hover:shadow-[0_30px_85px_rgba(0,0,0,0.34)] [clip-path:polygon(6%_0,94%_0,100%_5%,98%_94%,93%_100%,7%_98%,0_93%,2%_6%)]"
+      className={`${styles.card} group transition duration-300 hover:-translate-y-3`}
       style={{ transitionDelay: `${index * 50}ms` }}
     >
-      <span className="absolute left-1/2 top-[3.2rem] grid aspect-square w-[3.2rem] -translate-x-1/2 place-items-center rounded-full bg-[#6a2b18] text-[#f0d6a0] shadow-[0_0_0_0.35rem_rgba(106,43,24,0.16)]">
-        <Sparkles className="size-4" />
-      </span>
-      <small className="mt-[3.2rem] block text-[0.58rem] uppercase tracking-[0.18em] text-[#765222]">
-        {blog.category}
-      </small>
+      <div className={styles.backdrop} aria-hidden="true">
+        <Image src={blog.image} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" unoptimized={blog.image.startsWith("http")} />
+      </div>
+      <div className={styles.badge} aria-hidden="true"><Crown size={44} strokeWidth={1.4} /></div>
+      <CornerFlourish className={styles.topLeft} />
+      <CornerFlourish className={styles.topRight} />
+      <CornerFlourish className={styles.bottomLeft} />
+      <CornerFlourish className={styles.bottomRight} />
       <Link
         href={blog.href}
         aria-label={`Read ${blog.title}`}
-        className="relative mt-4 block aspect-[16/10] overflow-hidden border border-[#76522233] bg-[#6a2b18]/10 shadow-[inset_0_0_28px_rgba(39,26,13,0.18)]"
+        className={styles.productImage}
       >
         <Image
           src={blog.image}
           alt={blog.title}
           fill
-          sizes="(min-width: 1280px) 28vw, (min-width: 900px) 34rem, 100vw"
-          className="object-cover sepia-[0.18] transition duration-700 group-hover:scale-105"
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+          className={`${styles.cover} transition duration-700 group-hover:scale-105`}
           unoptimized={blog.image.startsWith("http")}
         />
-        <span className="absolute inset-0 bg-[linear-gradient(180deg,rgba(39,26,13,0.04),rgba(39,26,13,0.3))]" />
       </Link>
-      <Link href={blog.href} className="group/title block">
-        <h3
-          className={`${fontDisplay} my-4 mb-[1.1rem] text-[2.35rem] font-medium leading-[0.95] text-[#271a0d] transition group-hover/title:text-[#654117]`}
-        >
-          {blog.title}
-        </h3>
-      </Link>
-      <p className="line-clamp-3 leading-[1.8] text-[#5f4528]">
-        {blog.summary}
-      </p>
-      <div className="mt-5 flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.14em] text-[#765222]">
-        <Clock className="size-3.5" />
-        {blog.readTime}
+      <div className={styles.content}>
+        <Link href={blog.href}>
+          <h3 className={styles.title}>{blog.title}</h3>
+        </Link>
+        <p className={styles.subtitle}>{blog.category}</p>
+        <div className={styles.divider} aria-hidden="true"><Crown size={26} strokeWidth={1.4} /></div>
+        <p className="mb-5 line-clamp-3 leading-[1.8]">{blog.summary}</p>
+        {/* <div className="mb-6 flex items-center gap-2 text-[0.62rem] uppercase tracking-[0.14em]">
+          <Clock className="size-3.5" aria-hidden="true" />
+          {blog.readTime}
+        </div> */}
+        <Link className={`${styles.button} mt-auto`} href={blog.href}>
+          Read Article<ArrowRight size={25} aria-hidden="true" />
+        </Link>
       </div>
-      <Link
-        className="absolute bottom-[2.4rem] left-[2.2rem] border-b border-[#6541178c] pb-1.5 text-[0.61rem] uppercase tracking-[0.16em] text-[#654117]"
-        href={blog.href}
-      >
-        Unfold the Manuscript
-      </Link>
     </article>
   );
 }

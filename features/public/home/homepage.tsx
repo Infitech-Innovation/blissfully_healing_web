@@ -28,8 +28,8 @@ export default function HomePage() {
 
       {/* ORIGINAL JOURNEY COMPOSITION, NEW PREMIUM OBJECT INSTEAD OF LOTUS */}
       <section id="journey" className="journey">
-        <div>
-          <Image src="/floweer.png" alt="Golden Mist" width={600} height={400} />
+        <div className="journeyImage">
+          <Image src="/branch.png" alt="Golden Mist" width={600} height={400} sizes="(max-width: 850px) 88vw, 44vw" />
         </div>
         <motion.div className="journeyCopy" initial={{ opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1.2 }}>
           <small>THE INNER SANCTUARY</small>
