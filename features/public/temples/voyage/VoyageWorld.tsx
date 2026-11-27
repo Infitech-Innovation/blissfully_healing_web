@@ -64,11 +64,11 @@ export default function VoyageWorld(){
     }
 
     // Real-image worlds become portals the camera physically travels toward.
-    const ocean=makePortal(IMG.ocean,-105,72,40,0,2.5,-.02);
-    const mountains=makePortal(IMG.mountains,-205,76,42,-3,4,.03);
-    const forest=makePortal(IMG.forest,-300,74,42,4,4,-.03);
-    const desert=makePortal(IMG.desert,-395,78,44,-2,3,.015);
-    const sanctuary=makePortal(IMG.sanctuary,-500,80,45,0,3,0);
+    makePortal(IMG.ocean,-105,72,40,0,2.5,-.02);
+    makePortal(IMG.mountains,-205,76,42,-3,4,.03);
+    makePortal(IMG.forest,-300,74,42,4,4,-.03);
+    makePortal(IMG.desert,-395,78,44,-2,3,.015);
+    makePortal(IMG.sanctuary,-500,80,45,0,3,0);
 
     // Foreground layered planes create 2.5D depth around each destination.
     const veilMat=new THREE.MeshBasicMaterial({color:0x0c1a12,transparent:true,opacity:.28,side:THREE.DoubleSide});
@@ -154,7 +154,7 @@ export default function VoyageWorld(){
       camera.lookAt(ahead.clone().add(new THREE.Vector3(mx*1.8,-my*1.1,0)));
 
       water.position.x=Math.sin(t*.18)*.28;
-      cloudGroup.children.forEach((c:any,i)=>{c.position.x+=Math.sin(t*.12+i*.4)*.003});
+      cloudGroup.children.forEach((c,i)=>{c.position.x+=Math.sin(t*.12+i*.4)*.003});
       motes.rotation.y=t*.0022;
 
       // Healing orb alignment

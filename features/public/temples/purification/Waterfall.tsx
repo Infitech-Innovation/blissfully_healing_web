@@ -1,59 +1,130 @@
 "use client";
-import {useEffect,useRef} from "react";
 
-export default function Waterfall(){
- const ref=useRef<HTMLCanvasElement>(null);
- useEffect(()=>{
-  const c=ref.current;if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;
-  let w=0,h=0,dpr=1,raf=0,last=0;
-  type Drop={x:number,y:number,len:number,speed:number,a:number,width:number,drift:number};
-  let drops:Drop[]=[];
-  const makeDrop=(initial=false):Drop=>({
-    x:w*(.54+Math.random()*.44),
-    y:initial?Math.random()*h:-Math.random()*h*.3,
-    len:22+Math.random()*105,
-    speed:4+Math.random()*9,
-    a:.08+Math.random()*.30,
-    width:.35+Math.random()*1.3,
-    drift:(Math.random()-.5)*.22
-  });
-  const resize=()=>{
-    const r=c.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio,2);
-    c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    drops=Array.from({length:Math.max(80,Math.floor(w/8))},()=>makeDrop(true));
-  };resize();const ro=new ResizeObserver(resize);ro.observe(c);
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
 
-  const draw=(t:number)=>{
-    const dt=Math.min(2,(t-last)/16.7||1);last=t;ctx.clearRect(0,0,w,h);
-    // translucent falling water curtain on right, deliberately irregular
-    const g=ctx.createLinearGradient(w*.54,0,w,0);
-    g.addColorStop(0,"rgba(215,234,231,0)");
-    g.addColorStop(.16,"rgba(225,240,237,.10)");
-    g.addColorStop(.48,"rgba(244,250,248,.20)");
-    g.addColorStop(.8,"rgba(185,213,209,.13)");
-    g.addColorStop(1,"rgba(246,252,250,.08)");
-    ctx.fillStyle=g;ctx.fillRect(w*.52,0,w*.48,h);
+const vertexShader = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
 
-    for(const d of drops){
-      d.y+=d.speed*dt;d.x+=d.drift*dt;
-      if(d.y-d.len>h){Object.assign(d,makeDrop(false));d.y=-d.len}
-      const grad=ctx.createLinearGradient(d.x,d.y-d.len,d.x,d.y);
-      grad.addColorStop(0,"rgba(255,255,255,0)");
-      grad.addColorStop(.48,`rgba(235,248,246,${d.a*.5})`);
-      grad.addColorStop(1,`rgba(150,190,185,${d.a})`);
-      ctx.strokeStyle=grad;ctx.lineWidth=d.width;ctx.beginPath();
-      ctx.moveTo(d.x,d.y-d.len);
-      ctx.bezierCurveTo(d.x+d.drift*12,d.y-d.len*.66,d.x-d.drift*18,d.y-d.len*.28,d.x,d.y);
-      ctx.stroke();
+const fragmentShader = `
+  uniform float uTime;
+  uniform float uMobile;
+  varying vec2 vUv;
 
-      if(d.width>1.05){
-        ctx.fillStyle=`rgba(255,255,255,${d.a*.45})`;
-        ctx.beginPath();ctx.ellipse(d.x,d.y+2,d.width*1.4,d.width*2.5,0,0,Math.PI*2);ctx.fill();
-      }
+  float hash(vec2 p) {
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+  }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+               mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0)), f.x), f.y);
+  }
+  void main() {
+    float x = (vUv.x - mix(0.55, 0.58, uMobile)) / mix(0.43, 0.40, uMobile);
+    float edge = smoothstep(0.0, 0.12, x) * (1.0 - smoothstep(0.85, 1.0, x));
+    float y = 1.0 - vUv.y;
+    // Fixed stream channels give the water a downward direction instead of
+    // moving the whole surface from side to side.
+    float channels = pow(noise(vec2(x * 32.0, 0.5)), 1.7);
+    float threads = pow(noise(vec2(x * 120.0, 2.0)), 3.0);
+    float falling = noise(vec2(x * 50.0, y * 18.0 - uTime * 3.0));
+    float droplets = noise(vec2(x * 100.0, y * 42.0 - uTime * 4.5));
+    float highlights = channels * smoothstep(0.3, 0.8, falling) + threads * smoothstep(0.5, 0.85, droplets);
+    float density = 0.04 + channels * 0.16 + highlights * 0.42;
+    float spray = smoothstep(0.78, 0.98, y) * noise(vec2(x * 18.0, y * 28.0 - uTime));
+    vec3 water = mix(vec3(0.23, 0.63, 0.87), vec3(0.88, 0.97, 1.0), clamp(highlights + spray * 0.4, 0.0, 1.0));
+    gl_FragColor = vec4(water, edge * clamp(density + spray * 0.18, 0.0, 0.65));
+  }
+`;
+
+export default function Waterfall() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ alpha: true, antialias: false, powerPreference: "low-power" });
+    } catch {
+      return;
     }
-    raf=requestAnimationFrame(draw);
-  };raf=requestAnimationFrame(draw);
-  return()=>{cancelAnimationFrame(raf);ro.disconnect()}
- },[]);
- return <canvas ref={ref} className="purity-waterfallCanvas" aria-hidden="true"/>;
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 2);
+    camera.position.z = 1;
+    const geometry = new THREE.PlaneGeometry(2, 2);
+    const material = new THREE.ShaderMaterial({
+      vertexShader,
+      fragmentShader,
+      uniforms: { uTime: { value: 0 }, uMobile: { value: 0 } },
+      transparent: true,
+      depthWrite: false,
+    });
+    const surface = new THREE.Mesh(geometry, material);
+    scene.add(surface);
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let visible = true;
+    let lastTime = 0;
+    const render = (time: number) => {
+      frame = 0;
+      if (!visible || document.hidden) return;
+      if (!reducedMotion.matches) {
+        if (lastTime) material.uniforms.uTime.value += Math.min((time - lastTime) / 1000, 0.05);
+        lastTime = time;
+      }
+      renderer.render(scene, camera);
+      if (!reducedMotion.matches) frame = requestAnimationFrame(render);
+    };
+    const schedule = () => {
+      lastTime = 0;
+      if (frame) cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(render);
+    };
+    const resize = () => {
+      const { width, height } = container.getBoundingClientRect();
+      if (!width || !height) return;
+      renderer.setSize(width, height, false);
+      material.uniforms.uMobile.value = width <= 850 ? 1 : 0;
+      schedule();
+    };
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(container);
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+      else if (frame) { cancelAnimationFrame(frame); frame = 0; }
+    });
+    intersectionObserver.observe(container);
+    document.addEventListener("visibilitychange", schedule);
+    reducedMotion.addEventListener("change", schedule);
+    resize();
+
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener("visibilitychange", schedule);
+      reducedMotion.removeEventListener("change", schedule);
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, []);
+
+  return <div ref={containerRef} className="purity-waterfallCanvas" aria-hidden="true" />;
 }

@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, Crown, Feather, Search } from "lucide-react";
+import { ArrowRight, Crown, Feather, Search } from "lucide-react";
 import { useBlogs, useCategory } from "@/hooks/useBlogs";
 import { BlogCardItem } from "@/types/blogs.definations";
 import { BlogSectionSkeleton } from "./blogs_skeleton";

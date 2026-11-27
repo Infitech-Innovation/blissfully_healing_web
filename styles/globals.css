@@ -91,7 +91,8 @@
   /* threshold added roots */
   --black: #050505;
   --ink: #0a0908;
-  --gold: #c7a05d;
+  /* --gold: #c7a05d; */
+  --gold:#F5C95F;
   --pale: #ead8b5;
   --muted: #8f8577;
   --display: "Cormorant Garamond", Georgia, serif;
@@ -103,7 +104,136 @@
   --lilac: #b98bef;
   --ivory: #f4edf3;
   /* --gold: #c5a880; */
+
+
+  /* Topography */
+  /* Hero H1: a fluid scale for mobile through large desktop screens. */
+  --font-size-hero: clamp(2.75rem, 1rem + 8vw, 4.5rem);
+
+  /* Section H2: 32px minimum, scaling smoothly up to 56px. */
+  --font-size-section: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+
+  /* H3–H5: a clear hierarchy below section headings. */
+  /* H3: 24–32px */
+  --font-size-card: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  /* H4: 20–24px */
+  --font-size-subheading: clamp(1.25rem, 1.125rem + 0.5vw, 1.5rem);
+  /* H5: 18–20px */
+  --font-size-small-heading: clamp(1.125rem, 1.0625rem + 0.25vw, 1.25rem);
+
+  /* Intro: 18–22px */
+  --font-size-intro: clamp(1.125rem, 1.0625rem + 0.25vw, 1.375rem);
+
+  /* Body: 16–18px */
+  --font-size-body: clamp(1rem, 0.9375rem + 0.25vw, 1.125rem);
+
+  /* Labels: 12–14px */
+  --font-size-label: clamp(0.75rem, 0.6875rem + 0.25vw, 0.875rem);
+
+  /* =========================
+     Typography — Font Weights
+     ========================= */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+
+  /* =========================
+     Typography — Line Heights
+     ========================= */
+
+  --line-height-tight: 1.05;
+  --line-height-heading: 1.1;
+  --line-height-body: 1.6;
+  --line-height-relaxed: 1.7;
+
+  /* =========================
+     Typography — Letter Spacing
+     ========================= */
+
+  --letter-spacing-tight: -0.03em;
+  --letter-spacing-heading: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-label: 0.08em;
+
+  /* =========================
+     Content Width
+     ========================= */
+
+  --content-width: 1200px;
+  --text-width: 65ch;
+  --text-width-small: 55ch;
+
+  /* =========================
+     Spacing
+     ========================= */
+
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+  --space-section: clamp(4rem, 8vw, 8rem);
 }
+
+
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--font-size-hero);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: var(--letter-spacing-tight);
+}
+
+h2 {
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+h3 {
+  font-size: var(--font-size-card);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+h4 {
+  font-size: var(--font-size-subheading);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.25;
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+h5 {
+  font-size: var(--font-size-small-heading);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+p {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
+.sm-text {
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-body);
+}
+
 
 .dark {
   --background: oklch(0.145 0 0);
@@ -253,12 +383,12 @@ html.lenis {
   letter-spacing: 0.18em;
 } */
 .hero {
-  min-height: 100svh;
+  min-height: 90vh;
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
   align-items: center;
-  padding: 110px 5vw 60px;
+  padding: 50px 5vw 40px;
   background:
     radial-gradient(circle at 75% 46%, #5b47281c, transparent 32%), #050505;
 }
@@ -273,12 +403,12 @@ html.lenis {
   font-size: 9px;
   letter-spacing: 0.28em;
 }
-.hero h1 {
+/* .hero h1 {
   font: 400 clamp(58px, 6.4vw, 105px)/0.86 var(--display);
   letter-spacing: -0.045em;
   color: #ffff;
   margin: 25px 0;
-}
+} */
 .hero h1 em,
 .temples h2 em,
 .journey h2 em {
@@ -300,7 +430,7 @@ html.lenis {
   padding-bottom: 8px;
   border-bottom: 1px solid #c7a05d77;
   color: var(--pale);
-  font-size: 9px;
+  font-size: 9x;
   letter-spacing: 0.2em;
   text-transform: uppercase;
 }
@@ -481,12 +611,12 @@ html.lenis {
   z-index: 2;
 }
 .templeList article {
-  min-height: 590px;
+  min-height: 500px;
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
   gap: 7vw;
   align-items: center;
-  padding: 65px 0;
+  padding: 35px 0;
   border-top: 1px solid #c7a05d2b;
 }
 .templeList article.reverse {
@@ -1178,6 +1308,12 @@ footer > div {
   background: #050301;
   overflow: clip;
 }
+.return-temple .return-passage-link,
+.return-temple .return-passage-link:hover,
+.voyage-voyage .voyage-passage-link,
+.voyage-voyage .voyage-passage-link:hover {
+  color: #f5c95f;
+}
 .templeMark,
 .return-temple-mark {
   position: fixed;
@@ -1354,12 +1490,6 @@ footer > div {
   color: #a47a3c;
 }
 .chamberCopy h1 {
-  /* font:
-    400 clamp(115px, 18vw, 285px)/0.65 "Cormorant Garamond",
-    serif; */
-  font:
-    400 clamp(70px, 12vw, 190px)/0.75 "Cormorant Garamond",
-    serif;
   letter-spacing: -0.065em;
   white-space: nowrap;
   overflow-wrap: normal;
@@ -1368,23 +1498,6 @@ footer > div {
   text-shadow: 0 10px 50px #a9621630;
 }
 
-.chamberCopy p {
-  font:
-    400 clamp(42px, 5vw, 74px)/0.92 "Cormorant Garamond",
-    serif;
-  margin: 0;
-  color: #e2d0ad;
-}
-.chamberCopy p em {
-  color: #c89547;
-}
-.chamberCopy > span {
-  display: block;
-  margin-top: 34px;
-  font-size: 8px;
-  letter-spacing: 0.23em;
-  color: #866b43;
-}
 .chamberLight,
 .return-chamberLight {
   position: absolute;
@@ -1766,13 +1879,13 @@ footer > div {
   top: 0;
   left: 50%;
   width: 22vw;
-  height: 100%;
+  height: 70%;
   background: linear-gradient(#d89a351d, #d89a3505);
   clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%);
 }
 .statement,
 .return-statement {
-  min-height: 88vh;
+  min-height: 60vh;
   position: relative;
   z-index: 3;
   display: flex;
@@ -2110,10 +2223,10 @@ footer > div {
   color: #82908d;
 }
 .purity-arrival {
-  height: 120vh;
-  min-height: 900px;
+  height: auto;
+  min-height: max(34rem, calc(100svh - 7rem));
   position: relative;
-  padding: 12vh 7vw;
+  padding: clamp(3rem, 7vh, 5rem) 7vw;
   display: flex;
   align-items: center;
   background:
@@ -2160,22 +2273,22 @@ footer > div {
   letter-spacing: 0.3em;
   color: #71817e;
 }
-.purity-arrivalCopy h1 {
+/* .purity-arrivalCopy h1 {
   font:
     400 clamp(68px, 7.5vw, 120px)/0.82 "Cormorant Garamond",
     serif;
   letter-spacing: -0.045em;
   margin: 24px 0;
-}
+} */
 .purity-arrivalCopy h1 em {
   color: #819693;
 }
-.purity-arrivalCopy > span {
+/* .purity-arrivalCopy > span {
   font:
     400 18px/1.65 "Cormorant Garamond",
     serif;
   color: #64716e;
-}
+} */
 .purity-stillWater {
   position: absolute;
   left: 0;
@@ -2212,7 +2325,7 @@ footer > div {
   margin-left: 10px;
 }
 .purity-pourScene {
-  height: 130vh;
+  height: 50vh;
   position: relative;
   background: linear-gradient(#eef1ec, #dfe9e6 55%, #f8f7f2);
   display: flex;
@@ -2264,15 +2377,15 @@ footer > div {
   position: relative;
   z-index: 3;
 }
-.purity-pourCopy h2,
-.purity-releaseWords h2 {
+.purity-pourCopy h1,
+.purity-releaseWords h1 {
   font:
     400 clamp(70px, 8vw, 125px)/0.85 "Cormorant Garamond",
     serif;
   margin: 20px 0;
 }
-.purity-pourCopy h2 em,
-.purity-releaseWords h2 em {
+.purity-pourCopy h1 em,
+.purity-releaseWords h1 em {
   color: #829a95;
 }
 .purity-releaseWords {
@@ -2300,13 +2413,18 @@ footer > div {
   transform: translateY(calc(var(--i) * 9px));
 }
 .purity-breath {
-  height: 100vh;
+  height: 85vh;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   position: relative;
+  overflow: hidden;
+}
+.purity-breath h1 {
+  position: relative;
+  z-index: 1;
 }
 .purity-breath p {
   font:
@@ -2319,12 +2437,14 @@ footer > div {
 }
 .purity-singleDrop {
   position: absolute;
-  top: 20%;
+  top: 37%;
   left: 50%;
   width: 12px;
   height: 18px;
   border-radius: 60% 60% 70% 70%;
   background: linear-gradient(145deg, #fff, #9eb7b2);
+  opacity: 0;
+  pointer-events: none;
   animation: purity-fall 4.8s ease-in infinite;
 }
 .purity-breathRipple {
@@ -2333,13 +2453,25 @@ footer > div {
   left: 50%;
   width: 150px;
   height: 35px;
-  border: 1px solid #9cb3ae55;
+  border: 1px solid #829f99aa;
   border-radius: 50%;
   transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
   animation: purity-ripple 4.8s ease-out infinite;
 }
+.purity-singleDrop.purity-drop-left,
+.purity-breathRipple.purity-drop-left {
+  top: 72%;
+  left: 23%;
+}
+.purity-singleDrop.purity-drop-right,
+.purity-breathRipple.purity-drop-right {
+  top: 72%;
+  left: 77%;
+}
 .purity-reflection {
-  height: 130vh;
+  height: 100vh;
   position: relative;
   background: linear-gradient(#faf9f4 0%, #d9e0df 38%, #596767 78%, #1b2425);
   display: flex;
@@ -2349,8 +2481,8 @@ footer > div {
 .purity-moonReflection {
   position: absolute;
   bottom: 13vh;
-  width: 32vw;
-  height: 10vh;
+  width: min(24vw, 20rem);
+  height: 7vh;
   border-radius: 50%;
   background: radial-gradient(
     ellipse,
@@ -2363,8 +2495,8 @@ footer > div {
 .purity-realMoon {
   position: absolute;
   top: 18vh;
-  width: 25vw;
-  height: 25vw;
+  width: min(18vw, 15rem);
+  height: min(18vw, 15rem);
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #fff, #e3e5df 48%, #bac3c0);
   box-shadow: 0 0 100px #f7fff899;
@@ -2372,9 +2504,13 @@ footer > div {
 .purity-reflectionCopy {
   position: absolute;
   left: 8vw;
-  bottom: 18vh;
+  bottom: 16vh;
+  max-width: min(65vw, 50rem);
   color: #e7ece8;
 }
+/* .public-typography .purity-reflectionCopy h1 {
+  font-size: clamp(1.75rem, 3.5vw, 3.25rem) !important;
+} */
 .purity-reflectionCopy small {
   color: #c1cdca;
 }
@@ -2385,8 +2521,8 @@ footer > div {
   margin: 18px 0;
 }
 .purity-lunarChamber {
-  height: 120vh;
-  min-height: 900px;
+  height: 80vh;
+  min-height: 600px;
   position: relative;
   background:
     radial-gradient(circle at 37% 38%, #65717044, transparent 25%),
@@ -2454,13 +2590,13 @@ footer > div {
 .purity-ritualCopy small {
   color: #aab8b4;
 }
-.purity-ritualCopy h2 {
+.purity-ritualCopy h1 {
   font:
     400 clamp(80px, 9vw, 145px)/0.75 "Cormorant Garamond",
     serif;
   margin: 20px 0;
 }
-.purity-ritualCopy h2 em {
+.purity-ritualCopy h1 em {
   color: #a9bbb6;
 }
 .purity-ritualCopy p {
@@ -2479,7 +2615,7 @@ footer > div {
   letter-spacing: 0.3em;
 }
 .purity-ending {
-  height: 100vh;
+  height: 70vh;
   background: linear-gradient(#101819, #e8ece8 72%, #faf9f4);
   display: flex;
   flex-direction: column;
@@ -2487,33 +2623,23 @@ footer > div {
   align-items: center;
   text-align: center;
 }
-.purity-ending p {
-  font:
-    400 clamp(56px, 7vw, 105px)/0.87 "Cormorant Garamond",
-    serif;
-  color: #394642;
-}
-.purity-ending p em {
+
+.purity-ending h1 em {
   color: #849994;
 }
-.purity-ending span {
-  margin-top: 12vh;
-  font-size: 8px;
-  letter-spacing: 0.35em;
-  color: #7d8d89;
-}
+
 @keyframes purity-fall {
   0%,
-  60% {
-    transform: translateY(-50px);
+  58% {
+    transform: translate(-50%, -150px);
     opacity: 0;
   }
-  75% {
+  65% {
     opacity: 1;
   }
-  90%,
+  80%,
   100% {
-    transform: translateY(100px);
+    transform: translate(-50%, -50%);
     opacity: 0;
   }
 }
@@ -2546,16 +2672,16 @@ footer > div {
   }
   .purity-arrival {
     height: auto;
-    min-height: 100svh;
+    min-height: max(34rem, calc(100svh - 6rem));
     align-items: flex-start;
-    padding-top: 14vh;
+    padding-top: clamp(3rem, 7vh, 4.5rem);
   }
   .purity-arrivalCopy {
     width: 100%;
   }
-  .purity-arrivalCopy h1 {
+  /* .purity-arrivalCopy h1 {
     font-size: clamp(55px, 14vw, 82px);
-  }
+  } */
   .purity-sinkingWords {
     margin-left: 15%;
   }
@@ -2578,11 +2704,14 @@ footer > div {
     padding-bottom: 15vh;
   }
   .purity-reflection .purity-realMoon {
-    width: 55vw;
-    height: 55vw;
+    width: min(40vw, 15rem);
+    height: min(40vw, 15rem);
   }
   .purity-moonReflection {
-    width: 65vw;
+    width: min(48vw, 20rem);
+  }
+  .purity-reflectionCopy {
+    max-width: 84vw;
   }
   .purity-pourLine,
   .purity-impact {
@@ -2598,15 +2727,28 @@ footer > div {
 }
 
 /* WATERFALL REVISION */
+.purity-waterfall-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
 .purity-waterfallCanvas {
-  position: fixed;
+  position: absolute;
   z-index: 2;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  mix-blend-mode: multiply;
-  opacity: 0.78;
+  background: linear-gradient(90deg, transparent 55%, #87ceeb1a 67%, #c6ecff33 80%, #70bce31a 98%, transparent);
+}
+.purity-waterfallCanvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.purity-waterfall-stage .purity-heroFalls,
+.purity-waterfall-stage .purity-waterColumn {
+  display: none;
 }
 .purity-waterfallArrival .purity-arrivalCopy {
   z-index: 8;
@@ -2617,7 +2759,7 @@ footer > div {
   right: 4vw;
   top: -4vh;
   width: 43vw;
-  height: 96vh;
+  height: 60vh;
   overflow: hidden;
   filter: drop-shadow(0 22px 35px #8eaaa43b);
 }
@@ -2730,7 +2872,7 @@ footer > div {
   top: 78%;
 }
 .purity-templeComing {
-  min-height: 120vh;
+  min-height: 100vh;
   position: relative;
   z-index: 4;
   overflow: hidden;
@@ -2787,20 +2929,15 @@ footer > div {
   letter-spacing: 0.34em;
   color: #d7e0dc;
 }
-.purity-templeComing h2 {
+
+.purity-templeComing h1 {
   position: relative;
   z-index: 3;
-  font:
-    400 clamp(110px, 18vw, 285px)/0.63 "Cormorant Garamond",
-    serif;
-  letter-spacing: -0.06em;
-  margin: 35px 0;
-  color: #f8f7f0;
-  text-shadow: 0 10px 45px #1017185c;
+  color: #000;
 }
-.purity-templeComing h2 em {
+.purity-templeComing h1 em {
   font-weight: 400;
-  color: #c6d4d0;
+  color: #000;
 }
 .purity-comingStatement {
   position: relative;
@@ -2853,9 +2990,6 @@ footer > div {
   .purity-comingMoon {
     width: 58vw;
     height: 58vw;
-  }
-  .purity-templeComing h2 {
-    font-size: clamp(92px, 25vw, 170px);
   }
 }
 
@@ -2954,8 +3088,8 @@ a:focus-visible {
     sans-serif;
 }
 .remember-hero {
-  height: max(850px, 100svh);
-  min-height: 700px;
+  height: auto;
+  min-height: clamp(640px, calc(100svh - 7rem), 850px);
   position: relative;
   overflow: hidden;
   background: radial-gradient(
@@ -3025,20 +3159,7 @@ a:focus-visible {
     transform: rotate(23deg) translateY(25px);
   }
 }
-.remember-hero-bottom {
-  position: absolute;
-  left: 5.4vw;
-  right: 5.4vw;
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  letter-spacing: 0.23em;
-  color: #b4a4b7;
-}
 
-.remember-hero-bottom {
-  bottom: 36px;
-}
 .remember-hero-content {
   position: absolute;
   left: 9%;
@@ -3051,11 +3172,25 @@ a:focus-visible {
     300 clamp(100px, 13.8vw, 235px)/0.74 "Cormorant Garamond",
     serif;
   letter-spacing: -0.055em;
-  margin: 40px 0 42px;
+  margin: var(--space-lg) 0;
   text-shadow: 0 12px 50px #000a;
 }
+.remember-hero h1,
+.remember-transition p,
+.remember-transition h1,
+.remember-collection h2,
+.remember-experience h2,
+.remember-statement h2,
+.remember-statement h1,
+.remember-invitation h2,
+.remember-modal-content h2 {
+  color: #ffe08a;
+}
+.remember-transition h1 {
+  color: #ffdf6e;
+}
 .remember-hero h1 em {
-  font-weight: 300;
+  font-weight: inherit;
   color: #e2c8f0;
 }
 .remember-hero-desc {
@@ -3091,10 +3226,28 @@ a:focus-visible {
 .remember-transition em,
 .remember-collection h2 em,
 .remember-experience h2 em,
-.remember-statement em,
-.remember-invitation em {
+.remember-statement em {
   color: #c59de8;
   font-weight: 300;
+}
+.remember-hero .remember-kicker,
+.remember-collection .remember-kicker,
+.remember-experience .remember-kicker,
+.remember-statement .remember-kicker,
+.remember-invitation .remember-kicker {
+  color: #ffd66b;
+}
+.remember-hero .remember-text-link {
+  color: #ffe08a;
+  border-color: #f5c95f;
+}
+.remember-invitation h2 em {
+  color: #ffe08a;
+  font-weight: 300;
+}
+.remember-invitation .remember-invitation-inner a {
+  color: #ffe08a;
+  border-color: #f5c95f;
 }
 .remember-transition-number {
   font-size: 10px;
@@ -3156,8 +3309,9 @@ a:focus-visible {
   border: 0;
   padding: 10px 0;
   color: #8c7c90;
-  font-size: 11px;
-  letter-spacing: 0.07em;
+  font-size: var(--font-size-subheading);
+  line-height: 1.25;
+  letter-spacing: var(--letter-spacing-heading);
 }
 .remember-filter-row button.active {
   color: #e8d5fa;
@@ -3359,7 +3513,7 @@ a:focus-visible {
     serif;
   margin: 32px 0;
 }
-.remember-experience-copy > p:not(.kicker) {
+.remember-experience-copy > p:not(.remember-kicker) {
   max-width: 360px;
   font:
     300 13px/2 "DM Sans",
@@ -3413,6 +3567,7 @@ a:focus-visible {
   position: absolute;
   inset: -25%;
   background:
+    radial-gradient(ellipse at 50% 46%, #ffd66b32, transparent 25%),
     radial-gradient(ellipse at 50% 100%, #59356a88, transparent 48%),
     radial-gradient(ellipse at 50% 60%, #24102d, transparent 60%);
 }
@@ -3448,6 +3603,7 @@ a:focus-visible {
   letter-spacing: 0.17em;
   color: #9e8aa6;
 }
+
 .remember-reveal {
   opacity: 0;
   translate: 0 26px;
@@ -3613,7 +3769,7 @@ a:focus-visible {
 @media (max-width: 900px) {
   .remember-hero {
     height: auto;
-    min-height: max(640px, 100svh);
+    min-height: max(640px, calc(100svh - 6rem));
   }
   .remember-hero-content {
     left: 6%;
@@ -3667,9 +3823,6 @@ a:focus-visible {
   }
 }
 @media (max-width: 600px) {
-  .remember-hero-bottom span:last-child {
-    display: none;
-  }
   .remember-hero h1 {
     font-size: clamp(48px, 14vw, 84px);
   }
@@ -3702,9 +3855,6 @@ a:focus-visible {
   }
   .remember-filter-row {
     gap: 16px;
-  }
-  .remember-filter-row button {
-    font-size: 10px;
   }
   .remember-experience h2 {
     font-size: clamp(42px, 11vw, 75px);
@@ -3835,5 +3985,92 @@ a:focus-visible {
   .voyage-copy,
   .voyage-orbitWords span {
     opacity: 1;
+  }
+}
+
+/* Typography for the welcome and public portfolio routes. */
+.public-typography h1 {
+  font-size: var(--font-size-hero) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: var(--line-height-tight) !important;
+  letter-spacing: var(--letter-spacing-tight) !important;
+}
+.public-typography h2 {
+  font-size: var(--font-size-section) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: var(--line-height-heading) !important;
+  letter-spacing: var(--letter-spacing-heading) !important;
+}
+.public-typography h3 {
+  font-size: var(--font-size-card) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: 1.2 !important;
+  letter-spacing: var(--letter-spacing-normal) !important;
+}
+.public-typography h4 {
+  font-size: var(--font-size-subheading) !important;
+  font-weight: var(--font-weight-regular) !important;
+  line-height: 1.25 !important;
+  letter-spacing: var(--letter-spacing-heading) !important;
+}
+.public-typography h5 {
+  font-size: var(--font-size-small-heading) !important;
+  font-weight: var(--font-weight-semibold) !important;
+  line-height: 1.3 !important;
+  letter-spacing: var(--letter-spacing-normal) !important;
+}
+.public-typography p {
+  font-size: var(--font-size-body) !important;
+  font-weight: var(--font-weight-regular) !important;
+  line-height: var(--line-height-body) !important;
+  letter-spacing: var(--letter-spacing-normal) !important;
+}
+.public-typography :is(.intro, .remember-hero-desc) {
+  font-size: var(--font-size-intro) !important;
+  line-height: var(--line-height-relaxed) !important;
+}
+.public-typography :is(small, p.uppercase, p[class*="eyebrow"], p[class*="Eyebrow"], p[class*="kicker"], p[class*="Kicker"], p[class*="label"], p[class*="Label"]) {
+  font-size: var(--font-size-label) !important;
+  font-weight: var(--font-weight-medium) !important;
+  line-height: var(--line-height-body) !important;
+  letter-spacing: var(--letter-spacing-label) !important;
+}
+.public-typography .remember-course-modal .remember-modal-content h2 {
+  font-size: clamp(2.5rem, 4vw, 3.75rem) !important;
+}
+.public-typography .remember-course-modal .remember-modal-content h3 {
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem) !important;
+}
+.public-typography .remember-course-modal :is(.remember-modal-content h2, .remember-modal-content h3, .remember-kicker, .remember-modal-visual-caption, .remember-back-link) {
+  color: #ffdf6e;
+}
+.public-typography .remember-course-modal .remember-modal-lede {
+  font-size: clamp(1.125rem, 1.3vw, 1.25rem) !important;
+}
+.public-typography .remember-course-modal :is(.remember-outcomes, .remember-chapter) {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.public-typography .remember-course-modal .remember-chapter small {
+  font-size: 0.9375rem !important;
+  line-height: 1.6 !important;
+  letter-spacing: normal !important;
+}
+.public-typography .remember-course-modal :is(.remember-kicker, .remember-modal-meta, .remember-modal-visual-caption, .remember-enroll, .remember-back-link) {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+}
+.public-typography .max-w-7xl {
+  max-width: var(--content-width);
+}
+.public-typography .remember-glass-card {
+  height: auto;
+  min-height: 610px;
+}
+@media (max-width: 600px) {
+  .public-typography .remember-glass-card {
+    height: auto;
+    min-height: 590px;
   }
 }

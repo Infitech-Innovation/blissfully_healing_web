@@ -34,15 +34,15 @@ export function ReflectionPoolSection({
     >
       <div className="mx-auto mb-16 max-w-[46rem] text-center">
         <p className={eyebrowClass}>The Reflection Pool</p>
-        <h2
+        <h1
           className={`${fontDisplay} my-4 text-[clamp(3rem,5.5vw,5.7rem)] font-normal leading-[0.94]`}
         >
           Teachings that meet you in the quiet.
-        </h2>
-        <p className="leading-[1.8] text-[#918678]">
+        </h1>
+        <h4 className="leading-[1.8] text-[#918678]">
           Each monolith holds a reflection. Enter only when you are ready to
           listen.
-        </p>
+        </h4>
       </div>
 
       <div className="mx-auto grid max-w-[82rem] grid-cols-3 gap-[clamp(1rem,2.5vw,2.5rem)] [perspective:1200px] max-[900px]:max-w-[34rem] max-[900px]:grid-cols-1">

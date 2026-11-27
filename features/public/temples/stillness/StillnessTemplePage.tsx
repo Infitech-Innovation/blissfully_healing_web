@@ -28,7 +28,7 @@ export default function StillnessTemplePage() {
   useEffect(() => {
     const timer = setInterval(
       () => setQuoteIndex((i) => (i + 1) % quotes.length),
-      15000
+      15000,
     );
     return () => clearInterval(timer);
   }, []);
@@ -70,7 +70,7 @@ export default function StillnessTemplePage() {
       <div
         className={cn(
           "transition-[filter] duration-[1200ms] ease-in-out",
-          quiet && "brightness-[0.84] saturate-[0.72]"
+          quiet && "brightness-[0.84] saturate-[0.72]",
         )}
       >
         <ArrivalSection

@@ -5,7 +5,7 @@ export function SilenceSection() {
   return (
     <section
       id="silence"
-      className="relative grid min-h-svh place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_10%,rgba(198,161,91,0.08),transparent_25rem),#080808] px-[6vw] py-32"
+      className="relative grid min-h-[65vh] place-items-center overflow-hidden bg-[radial-gradient(circle_at_50%_10%,rgba(198,161,91,0.08),transparent_25rem),#080808] px-[2vw] py-8"
     >
       <div className="absolute bottom-0 left-[-8vw] top-[8%] w-[32vw] max-w-[32rem] rounded-t-[48%] border border-b-0 border-[#c6a15b1f]" />
       <div className="absolute bottom-0 right-[-8vw] top-[8%] w-[32vw] max-w-[32rem] rounded-t-[48%] border border-b-0 border-[#c6a15b1f]" />

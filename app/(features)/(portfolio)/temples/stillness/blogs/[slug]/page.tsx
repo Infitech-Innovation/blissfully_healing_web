@@ -6,7 +6,7 @@ import {
 import { BLOGS_KEYS } from "@/hooks/useBlogs";
 import { createMetadata } from "@/app/seo";
 import HydrationProvider from "@/lib/hydration-provider";
-import { getBlogDetails, getBlogs } from "@/services/blogs.endpoints";
+import { getBlogDetails } from "@/services/blogs.endpoints";
 import BlogDetailsPage from "@/features/public/blogs/blogs_details";
 
 type PageProps = {
@@ -14,15 +14,6 @@ type PageProps = {
     slug: string;
   }>;
 };
-
- 
-export async function generateStaticParams() {
-  const { results } = await getBlogs("", "", "", 1);
-
-  return results.map((blog) => ({
-    slug: blog.slug,
-  }));
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;

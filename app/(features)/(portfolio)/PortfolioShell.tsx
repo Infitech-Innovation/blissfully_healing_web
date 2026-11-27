@@ -39,13 +39,13 @@ export default function PortfolioShell({
   }, [pathname]);
 
   if (isCourseDetail) {
-    return <>{children}</>;
+    return <div className="public-typography">{children}</div>;
   }
 
   return (
     <div className={(pathname === "/shop" || /^\/shop\/[^/]+$/.test(pathname)) ? "min-h-screen bg-black text-[#fff4e3]" : "min-h-screen bg-[#fffaf6] text-[#3f342c]"}>
       {!useStillnessNavbar && <Navbar />}
-      <main>{children}</main>
+      <main className="public-typography">{children}</main>
       {/* <FooterSection /> */}
       {!isTemple && <NewFooter />}
     </div>

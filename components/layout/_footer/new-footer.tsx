@@ -5,8 +5,8 @@ export default function NewFooter() {
       <p>Return whenever you need.</p>
       <h2>BLISSFULLY <em>HEALING</em></h2>
       <div>
-        <span>© 2026 Blissfully Healing</span>
-        <span>Temples · About · Shop · Privacy</span>
+        <p>© 2026 Blissfully Healing</p>
+        <p>Temples · About · Shop · Privacy</p>
       </div>
     </footer>
   );

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowRight, Crown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -10,20 +10,20 @@ import { eyebrowClass, fontDisplay } from "./styles";
 
 export function ArchiveSection() {
   return (
-    <section className="min-h-svh bg-[radial-gradient(circle_at_50%_16%,rgba(198,161,91,0.09),transparent_25rem),#0a0908] px-[6vw] py-36">
+    <section className="min-h-screen bg-[radial-gradient(circle_at_50%_16%,rgba(198,161,91,0.09),transparent_25rem),#0a0908] px-[6vw] py-16">
       <div className="mx-auto mb-16 max-w-[46rem] text-center">
         <p className={eyebrowClass}>The Archive</p>
-        <h2
+        <h1
           className={`${fontDisplay} my-4 text-[clamp(3rem,5.5vw,5.7rem)] font-normal leading-[0.94]`}
         >
           Written works from the inner chamber.
-        </h2>
+        </h1>
       </div>
 
-      <div className={`${styles.collection} mx-auto max-w-[82rem]`}>
+      <div className={`${styles.collection} mx-auto max-w-[85rem]`}>
         {writings.map((item, index) => (
           <motion.article
-            className={`${styles.card} min-h-[33rem]`}
+            className={`${styles.card} min-h-[32rem]`}
             key={item.title}
             initial={{ opacity: 0, y: 70, rotate: index - 1 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -31,20 +31,32 @@ export function ArchiveSection() {
             viewport={{ once: true }}
           >
             <div className={styles.backdrop} aria-hidden="true">
-              <Image src={item.image} alt="" fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" />
+              <Image
+                src={item.image}
+                alt=""
+                fill
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+              />
             </div>
-            <div className={styles.badge} aria-hidden="true"><Crown size={44} strokeWidth={1.4} /></div>
             <CornerFlourish className={styles.topLeft} />
             <CornerFlourish className={styles.topRight} />
-            <CornerFlourish className={styles.bottomLeft} />
-            <CornerFlourish className={styles.bottomRight} />
+            {/* <CornerFlourish className={styles.bottomLeft} /> */}
+            {/* <CornerFlourish className={styles.bottomRight} /> */}
             <div className={styles.productImage}>
-              <Image src={item.image} alt={item.title} fill sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw" className={styles.cover} />
+              <Image
+                src={item.image}
+                alt={item.title}
+                fill
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                className={styles.cover}
+              />
             </div>
             <div className={styles.content}>
-              <h3 className={styles.title}>{item.title}</h3>
+              <h4 className={styles.title}>{item.title}</h4>
               <p className={styles.subtitle}>{item.category}</p>
-              <div className={styles.divider} aria-hidden="true"><Crown size={26} strokeWidth={1.4} /></div>
+              <div className={styles.divider} aria-hidden="true">
+                {/* <Crown size={26} strokeWidth={1.4} /> */}
+              </div>
               <p className="mb-7 leading-[1.8]">{item.excerpt}</p>
               <a className={`${styles.button} mt-auto`} href="#">
                 Read Article <ArrowRight size={25} aria-hidden="true" />

@@ -6,7 +6,7 @@ export const reflections = [
     poster: "/images/hero-lotus-real.png",
   },
   {
-    title: "When Silence Feels Uncomfortable",
+    title: "When Silence Feels Hard",
     duration: "1 minute",
     youtubeId: "gctFXL1ndrI",
     poster: "/images/bg.webp",
@@ -47,7 +47,7 @@ export const writings = [
   },
   {
     category: "Shadow Work",
-    title: "What the Darkness Is Asking You to See",
+    title: "What Darkness Reveals",
     image: "/images/story-img3.webp",
     excerpt:
       "The inner shadow is not an enemy. It is a messenger carrying the parts of you waiting to be met with compassion.",

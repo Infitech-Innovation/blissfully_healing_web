@@ -248,7 +248,7 @@ export default function HomeOverviewPage() {
         </div>
       )}
 
-      <main ref={rootRef} className={`${styles.page} relative overflow-hidden`}>
+      <main ref={rootRef} className={`${styles.page} public-typography relative overflow-hidden`}>
         <section className={styles.stage}>
           <div className={styles.hero}>
             <div className="w-full">

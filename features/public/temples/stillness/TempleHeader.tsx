@@ -22,7 +22,7 @@ export function TempleHeader({
         "fixed inset-x-0 top-0 z-50 grid grid-cols-[1fr_auto_1fr] items-center border-b border-[#c6a15b1f] bg-[#05050573] px-[clamp(20px,4vw,64px)] py-[18px] backdrop-blur-[18px] transition duration-500 max-[900px]:grid-cols-[1fr_auto]",
         quiet
           ? "translate-y-0 opacity-100"
-          : "pointer-events-none -translate-y-full opacity-0"
+          : "pointer-events-none -translate-y-full opacity-0",
       )}
     >
       <Link

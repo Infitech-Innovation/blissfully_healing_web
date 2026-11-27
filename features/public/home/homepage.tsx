@@ -32,9 +32,9 @@ export default function HomePage() {
           <Image src="/branch.png" alt="Golden Mist" width={600} height={400} sizes="(max-width: 850px) 88vw, 44vw" />
         </div>
         <motion.div className="journeyCopy" initial={{ opacity: 0, y: 35 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1.2 }}>
-          <small>THE INNER SANCTUARY</small>
-          <h2 className="text-white">The journey home<br /><em>begins within.</em></h2>
-          <p>There is nowhere you need to arrive. Only somewhere within you waiting to be remembered.</p>
+          <p>THE INNER SANCTUARY</p>
+          <h1 className="text-white">The journey home<br /><em>begins within.</em></h1>
+          <h4 className="text-[#F5C95F] mt-3">There is nowhere you need to arrive. Only somewhere within you waiting to be remembered.</h4>
           <a className="cta" href="#temples">Begin your journey <span>→</span></a>
         </motion.div>
       </section>

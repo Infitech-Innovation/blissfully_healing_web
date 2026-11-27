@@ -4,7 +4,7 @@ import { eyebrowClass, fontDisplay } from "./styles";
 
 export function WisdomSection({ quoteIndex }: { quoteIndex: number }) {
   return (
-    <section className="grid min-h-svh place-content-center bg-[radial-gradient(circle_at_50%_50%,rgba(198,161,91,0.08),transparent_20rem),#050505] px-[7vw] py-32 text-center">
+    <section className="grid min-h-[65vh] place-content-center bg-[radial-gradient(circle_at_50%_50%,rgba(198,161,91,0.08),transparent_20rem),#050505] px-[6vw] py-16 text-center">
       <p className={eyebrowClass}>Living Wisdom</p>
       <AnimatePresence mode="wait">
         <motion.blockquote

@@ -22,7 +22,7 @@
   z-index: 10;
   display: flex;
   min-height: 100svh;
-  width: min(100%, 76rem);
+  width: min(100%, var(--content-width));
   margin-inline: auto;
   flex-direction: column;
   padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 4vw, 2.5rem);
@@ -136,8 +136,8 @@
   padding: 0 0.25rem 0.75rem;
   color: #2c1d0e;
   font-family: "Moriah Riona", Georgia, serif;
-  font-size: clamp(0.84rem, 2.15vw, 1.125rem);
-  line-height: clamp(1.45rem, 3.6vw, 2rem);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   text-align: center;
   text-wrap: pretty;
   scrollbar-width: thin;
@@ -283,13 +283,13 @@
     top: clamp(5rem, 13vw, 6.5rem);
     width: 84%;
     max-height: calc(100% - clamp(10.5rem, 28vw, 12.5rem));
-    font-size: clamp(0.76rem, 3.35vw, 0.9rem);
-    line-height: clamp(1.18rem, 5vw, 1.45rem);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
   }
 
   .sanctuaryList {
-    font-size: clamp(0.72rem, 3.15vw, 0.82rem);
-    line-height: clamp(1.08rem, 4.8vw, 1.28rem);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
   }
 }
 
@@ -304,8 +304,8 @@
 
   .paperText {
     width: 85%;
-    font-size: 0.72rem;
-    line-height: 1.1rem;
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
   }
 }
 
