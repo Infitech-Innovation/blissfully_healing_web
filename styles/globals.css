@@ -4074,3 +4074,8 @@ a:focus-visible {
     min-height: 590px;
   }
 }
+
+@keyframes orbit-glow {
+  0%, 100% { border-color: #f5d76e; color: #fff0b2; box-shadow: 0 0 18px 4px #d4af3799; }
+  8%, 92% { border-color: #3d382e; color: #d4af37; box-shadow: none; }
+}
