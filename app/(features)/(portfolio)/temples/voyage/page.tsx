@@ -32,51 +32,49 @@ export default function VoyagePage() {
 
         <section className="voyage-chapter voyage-clouds" data-voyage-chapter>
           <div className="voyage-copy voyage-centered">
-            <p className="voyage-bigQuote">Some journeys change<br /><em>where you are.</em></p>
-            <p className="voyage-bigQuote">Others change<br /><em>how you return.</em></p>
+            <h2 className="voyage-bigQuote">Some journeys change<br /><em>where you are.</em></h2>
+            <h2 className="voyage-bigQuote">Others change<br /><em>how you return.</em></h2>
           </div>
         </section>
 
         <section className="voyage-chapter voyage-release" data-voyage-chapter>
           <div className="voyage-copy voyage-left">
             <small>01 · RELEASE</small>
-            <h2 className="text-white">Put down what<br />you have been<br /><em>carrying.</em></h2>
-            <p>Open water. Space from routine. A place for the body to soften and the mind to become quieter.</p>
-            <span>HEALING RETREAT · DESTINATION TO BE CONFIRMED</span>
+            <h1 className="text-white">Put down what<br />you have been<br /><em>carrying.</em></h1>
+            <h4 style={{color:"#fff"}}>Open water. Space from routine. A place for the body to soften and the mind to become quieter.</h4>
           </div>
         </section>
 
         <section className="voyage-chapter voyage-stillness" data-voyage-chapter>
           <div className="voyage-copy voyage-right">
             <small>02 · STILLNESS</small>
-            <h2 className="text-white">Hear what remains<br />when the noise<br /><em>falls away.</em></h2>
-            <p>A slower landscape for reflection, rest and listening inward.</p>
-            <span>HEALING RETREAT · DESTINATION TO BE CONFIRMED</span>
+            <h1 className="text-white">Hear what remains<br />when the noise<br /><em>falls away.</em></h1>
+            <h4 style={{color:"#fff"}}>A slower landscape for reflection, rest and listening inward.</h4>
+
           </div>
         </section>
 
         <section className="voyage-chapter voyage-reconnect" data-voyage-chapter>
           <div className="voyage-copy voyage-left">
             <small>03 · RECONNECT</small>
-            <h2 className="text-white">With your body.<br />With yourself.<br /><em>With what matters.</em></h2>
-            <p>Nature becomes part of the practice: breath, movement, quiet and reconnection.</p>
-            <span>HEALING RETREAT · DESTINATION TO BE CONFIRMED</span>
+            <h1 className="text-white">With your body.<br />With yourself.<br /><em>With what matters.</em></h1>
+            <h4 style={{color:"#fff"}}>Nature becomes part of the practice: breath, movement, quiet and reconnection.</h4>
           </div>
         </section>
 
         <section className="voyage-chapter voyage-surrender" data-voyage-chapter>
           <div className="voyage-copy voyage-centered">
             <small>THE TURN INWARD</small>
-            <h2 className="text-white">You can travel far<br />and still carry<br /><em>everything with you.</em></h2>
-            <p>This is where the voyage changes.</p>
+            <h1 className="text-white">You can travel far<br />and still carry<br /><em>everything with you.</em></h1>
+            <h4 style={{color:"#fff"}}>This is where the voyage changes.</h4>
           </div>
         </section>
 
         <section className="voyage-chapter voyage-alignment" data-voyage-chapter>
           <div className="voyage-copy voyage-left">
             <small>BODY · MIND · SPIRIT · SELF</small>
-            <h2 className="text-white">Healing is not always<br />about becoming more.</h2>
-            <p className="voyage-bigQuote">Sometimes it is about returning<br /><em>to what was already there.</em></p>
+            <h1 className="text-white">Healing is not always<br />about becoming more.</h1>
+            <h4 style={{color:"#fff"}}>Sometimes it is about returning<br /><em>to what was already there.</em></h4>
           </div>
           <div className="voyage-orbitWords"><span>BODY</span><span>MIND</span><span>SPIRIT</span><span>SELF</span></div>
         </section>
@@ -84,16 +82,16 @@ export default function VoyagePage() {
         <section className="voyage-chapter voyage-arrival" data-voyage-chapter>
           <div className="voyage-copy voyage-centered">
             <small>THE JOURNEY INWARD</small>
-            <h2 className="voyage-arrivalTitle">ARRIVAL</h2>
-            <p className="voyage-bigQuote">You travelled far enough<br /><em>to meet yourself again.</em></p>
+            <h1 className="voyage-arrivalTitle">ARRIVAL</h1>
+            <h4 style={{color:"#fff"}}>You travelled far enough<br /><em>to meet yourself again.</em></h4>
           </div>
         </section>
 
         <section className="voyage-chapter voyage-retreats" data-voyage-chapter>
           <div className="voyage-copy voyage-left voyage-retreatCopy">
             <small>WHAT&apos;S WITHIN · RETREATS</small>
-            <h2 className="text-white">Journeys created<br />for <em>healing.</em></h2>
-            <p>Each retreat is a destination with an inner purpose: space to step away, reflect, reconnect and return.</p>
+            <h1 className="text-white">Journeys created<br />for <em>healing.</em></h1>
+            <h4 style={{color:"#fff"}}>Each retreat is a destination with an inner purpose: space to step away, reflect, reconnect and return.</h4>
             <div className="voyage-retreatRow">
               <span>UPCOMING VOYAGE · 01</span>
               <strong>RELEASE</strong>
@@ -110,7 +108,7 @@ export default function VoyagePage() {
         <section className="voyage-chapter voyage-ending" data-voyage-chapter>
           <div className="voyage-copy voyage-centered">
             <p className="voyage-bigQuote">You may return<br />to the same life.</p>
-            <h2 className="text-white">But you do not have to<br />return as the<br /><em>same person.</em></h2>
+            <h1 className="text-white">But you do not have to<br />return as the<br /><em>same person.</em></h1>
             <button>BEGIN YOUR RETREAT →</button>
             <span className="voyage-signature">TEMPLE OF VOYAGE · BLISSFULLY HEALING</span>
           </div>
