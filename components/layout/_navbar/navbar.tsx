@@ -8,22 +8,13 @@ import { usePathname } from "next/navigation";
 import { Suspense, useState } from "react";
 import UserMenu from "../_topbar/user_menu";
 
-// const templeLinks = [
-//   { label: "Stillness", href: "/temples/stillness", color: "bg-[#111111]" },
-//   { label: "Purification", href: "/temples/purification", color: "bg-[#8a6a4d]" },
-//   { label: "Return", href: "/temples/return", color: "bg-[#d4af37]" },
-//   { label: "Voyage", href: "/temples/voyage", color: "bg-[#047857]" },
-//   { label: "Remembrance", href: "/temples/remembrance", color: "bg-[#6d28d9]" },
-//   { label: "Belonging", href: "/temples/belonging", color: "bg-[#1d4ed8]" },
-// ];
-
 const templeLinks = [
   { label: "Stillness", href: "/temples/stillness", color: "bg-[#111111]" },
   { label: "Purification", href: "/temples/purification", color: "bg-[#8a6a4d]" },
   { label: "Return", href: "/temples/return", color: "bg-[#d4af37]" },
   { label: "Voyage", href: "/temples/voyage", color: "bg-[#047857]" },
   { label: "Remembrance", href: "/temples/remembrance", color: "bg-[#6d28d9]" },
-  // { label: "Belonging", href: "/temples/belonging", color: "bg-[#1d4ed8]" },
+  { label: "Belonging", href: "/temples/belonging", color: "bg-[#1d4ed8]" },
 ];
 
 export function Navbar() {
@@ -68,11 +59,11 @@ export function Navbar() {
           </div>
         </Link>
 
-        <div className="hidden items-center gap-[26px] text-[0.78rem] font-semibold uppercase tracking-[0.16em] text-[#6f5c4f] xl:flex">
+        <div className="hidden items-center gap-[26px] text-md font-semibold uppercase tracking-[0.16em] text-[#6f5c4f] xl:flex">
           <Link
-            href="/homepage#journey"
+            href="/homepage"
             aria-current={isActive("/homepage#journey") ? "page" : undefined}
-            className={`transition hover:text-[#8f6249] ${isActive("/homepage#journey") ? "text-[#8f6249]" : ""}`}
+            className={`transition hover:text-[#8f6249] ${isActive("/homepage") ? "text-[#8f6249]" : ""}`}
           >
             The Threshold
           </Link>
@@ -87,7 +78,7 @@ export function Navbar() {
               aria-haspopup="menu"
               aria-expanded={templeMenuOpen}
               aria-current={templesActive ? "page" : undefined}
-              className={`inline-flex items-center gap-1.5 transition hover:text-[#8f6249] ${templesActive ? "text-[#8f6249]" : ""}`}
+              className={`inline-flex items-center uppercase gap-1.5 transition hover:text-[#8f6249] ${templesActive ? "text-[#8f6249]" : ""}`}
               onClick={() => setTempleMenuOpen((value) => !value)}
               onBlur={(event) => {
                 if (!event.currentTarget.parentElement?.contains(event.relatedTarget)) {
@@ -119,7 +110,7 @@ export function Navbar() {
                     href={temple.href}
                     role="menuitem"
                     onClick={() => setTempleMenuOpen(false)}
-                    className="group/item inline-flex min-h-11 items-center justify-between gap-3 rounded-full border border-[#dac69c]/55 bg-transparent px-4 py-3 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#5b473b] transition hover:border-[#8f6249] hover:bg-[#f8f0e8] hover:text-[#2f251f]"
+                    className="group/item inline-flex min-h-11 items-center justify-between gap-3 rounded-full border border-[#dac69c]/55 bg-transparent px-4 py-3 text-sm font-bold uppercase tracking-[0.14em] text-[#5b473b] transition hover:border-[#8f6249] hover:bg-[#f8f0e8] hover:text-[#2f251f]"
                   >
                     <span>Temple of {temple.label}</span>
                     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-[#dac69c]/55 text-[#b99a60] transition group-hover/item:border-[#8f6249] group-hover/item:text-[#8f6249]">
@@ -193,9 +184,9 @@ export function Navbar() {
 
       {open && (
         <div id="mobile-navigation" data-lenis-prevent className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain border-t border-[#eadfd4] bg-white px-4 py-4 shadow-lg shadow-[#2f251f]/5 sm:max-h-[calc(100dvh-6rem)] sm:px-6 xl:hidden">
-          <div className="mx-auto grid max-w-7xl gap-1 text-sm font-semibold uppercase tracking-[0.14em] text-[#6f5c4f]">
+          <div className="mx-auto grid max-w-7xl gap-1 text-md font-semibold uppercase tracking-[0.14em] text-[#6f5c4f]">
             <Link
-              href="/homepage#journey"
+              href="/homepage"
               aria-current={isActive("/homepage") ? "page" : undefined}
               onClick={() => setOpen(false)}
               className={`rounded-md px-3 py-2 transition hover:bg-[#f8f0e8] hover:text-[#8f6249] ${isActive("/homepage#journey") ? "bg-[#f8f0e8] text-[#8f6249]" : ""}`}
@@ -204,7 +195,7 @@ export function Navbar() {
             </Link>
 
             <details className="group rounded-[18px] px-3 py-2">
-              <summary className="flex cursor-pointer list-none items-center justify-between rounded-[16px] marker:hidden">
+              <summary className="flex cursor-pointer uppercase list-none items-center justify-between rounded-[16px] marker:hidden">
                 Temples
                 <ChevronDown className="h-4 w-4 transition group-open:rotate-180" />
               </summary>
@@ -214,7 +205,7 @@ export function Navbar() {
                     key={temple.href}
                     href={temple.href}
                     onClick={() => setOpen(false)}
-                    className="inline-flex min-h-11 items-center justify-between gap-3 rounded-full border border-[#dac69c]/55 bg-transparent px-4 py-3 text-xs font-bold uppercase tracking-[0.12em] text-[#5b473b] transition hover:border-[#8f6249] hover:bg-[#f8f0e8] hover:text-[#2f251f]"
+                    className="inline-flex min-h-11 items-center justify-between gap-3 rounded-full border border-[#dac69c]/55 bg-transparent px-4 py-3 text-sm font-bold uppercase tracking-[0.12em] text-[#5b473b] transition hover:border-[#8f6249] hover:bg-[#f8f0e8] hover:text-[#2f251f]"
                   >
                     <span>Temple of {temple.label}</span>
                     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-[#dac69c]/55 text-[#b99a60]">
@@ -243,15 +234,6 @@ export function Navbar() {
               Shop
             </Link>
 
-            {/* <Link
-              href="/about"
-              aria-current={isActive("/homepage#sanctuary") ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              className={`rounded-md px-3 py-2 transition hover:bg-[#f8f0e8] hover:text-[#8f6249] ${isActive("/homepage#sanctuary") ? "bg-[#f8f0e8] text-[#8f6249]" : ""}`}
-            >
-              About
-            </Link> */}
-
             <div className="mt-2 grid gap-2 border-t border-[#eadfd4] pt-4">
               {isAuth ? (
                 <Suspense
@@ -265,7 +247,7 @@ export function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="inline-flex items-center justify-center gap-2 rounded-full px-[18px] py-[11px] text-sm font-bold normal-case tracking-normal text-[#6f5c4f] transition hover:bg-[#f8f0e8] hover:text-[#2f251f]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full px-[18px] py-[11px] font-bold normal-case tracking-normal text-[#6f5c4f] transition hover:bg-[#f8f0e8] hover:text-[#2f251f]"
                 >
                   <LogIn className="h-4 w-4" />
                   Sign In
@@ -276,7 +258,7 @@ export function Navbar() {
                 <Link
                   href="/register"
                   onClick={() => setOpen(false)}
-                  className="rounded-full border border-[#b99a60]/42 px-[18px] py-[11px] text-center text-xs font-bold uppercase tracking-[0.16em] transition hover:border-[#8f6249] hover:bg-[#f8f0e8] hover:text-[#2f251f]"
+                  className="rounded-full border border-[#b99a60]/42 px-[18px] py-[11px] text-center font-bold uppercase tracking-[0.16em] transition hover:border-[#8f6249] hover:bg-[#f8f0e8] hover:text-[#2f251f]"
                 >
                   Enter the Sanctuary
                 </Link>
