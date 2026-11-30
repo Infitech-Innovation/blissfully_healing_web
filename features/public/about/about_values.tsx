@@ -439,6 +439,8 @@ export default function AboutValues() {
             ) : (
               <Image
                 src={steps[active].image}
+                width={500}
+                height={500}
                 alt=""
                 className="h-full w-auto max-w-full object-contain"
               />
