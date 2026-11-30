@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { createMetadata } from "@/app/seo";
-import LibrarySection from "@/features/public/ebooks/LibarySection";
+import LibrarySection from "@/features/public/shop/ShopSection";
 import { ebookKeys } from "@/hooks/useEbooks";
 import HydrationProvider from "@/lib/hydration-provider";
-import { getEbooks, getFeaturedEbooks } from "@/services/ebooks.endpoints";
+import { getEbooks } from "@/services/ebooks.endpoints";
 import { dehydrate, QueryClient } from "@tanstack/react-query";
 
 export const metadata: Metadata = createMetadata({
-    title: "E-Book Library",
+    title: "Marketplace | Blissfully Healing",
     description:
-        "Browse Blissfully Healing digital guides, e-books, somatic handbooks, and ritual resources.",
+        "Discover a curated selection of ebooks and jewelry designed to support your healing journey. Explore our marketplace for tools that nurture your mind, body, and spirit.",
     path: "/shop",
 });
 
@@ -26,10 +26,6 @@ export default async function EbooksPage() {
         queryClient.prefetchQuery({
             queryKey: ebookKeys.list(1),
             queryFn: () => getEbooks(1),
-        }),
-        queryClient.prefetchQuery({
-            queryKey: ebookKeys.featured(1),
-            queryFn: () => getFeaturedEbooks(1),
         }),
     ]);
 

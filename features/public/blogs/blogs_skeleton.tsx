@@ -1,5 +1,5 @@
 import { Crown, Feather } from "lucide-react";
-import { CornerFlourish } from "@/features/public/ebooks/LibraryCard";
+import { CornerFlourish } from "@/features/public/shop/ShopCard";
 import styles from "@/features/public/ebooks/LibraryCard.module.css";
 
 const skeletonCategories = ["w-24", "w-20", "w-28", "w-24"];
