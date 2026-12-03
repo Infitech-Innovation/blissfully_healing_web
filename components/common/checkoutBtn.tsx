@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useCreateTransactionMutation } from "@/hooks/usePayments";
 import { useAuthStore } from "@/store/useAuthStore";
 import { Loader2 } from "lucide-react";
@@ -9,7 +10,7 @@ import { cn } from "@/lib/utils";
 interface CheckOutProps {
   id: number;
   type: string;
-  btnName: string;
+  btnName: ReactNode;
   className?: string;
 }
 
