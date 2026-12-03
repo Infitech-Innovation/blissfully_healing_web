@@ -1,5 +1,5 @@
 import CheckOutButton from "@/components/common/checkoutBtn";
-import { RegisterButton } from "@/features/public/retreats/RegisterButton";
+import { RegisterButton } from "@/features/public/temples/voyage/RegisterButton";
 import { RegisteredRetreats } from "@/types/retreats.definations";
 import { Download, Trash2 } from "lucide-react";
 import Image from "next/image";

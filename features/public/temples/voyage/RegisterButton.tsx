@@ -51,9 +51,9 @@ export function RegisterButton({
         <button
             onClick={handleRegister}
             disabled={isPending}
-            className="mt-7 flex w-full items-center justify-center rounded-[8px] bg-[#8f6249] px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white hover:bg-[#744d39]"
+            className="pointer-events-auto mt-7 flex items-center justify-center rounded-[8px] bg-[#8f6249] px-5 py-4 text-sm font-bold uppercase tracking-[0.16em] text-white hover:bg-[#744d39]"
         >
-            {isPending ? "Registering..." : "Register Now"}
+            {isPending ? "Registering..." : "Reserve Your Spot Now"}
         </button>
     );
 }

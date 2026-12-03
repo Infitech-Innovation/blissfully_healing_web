@@ -1002,12 +1002,6 @@ footer > div {
 }
 
 /* Voyage Page Styles */
-.voyage-voyage {
-  position: relative;
-  min-height: 100svh;
-  overflow-x: clip;
-  background: #020604;
-}
 .voyage-world {
   position: fixed;
   z-index: 0;
@@ -1021,55 +1015,6 @@ footer > div {
   height: 100%;
 }
 
-.voyage-story {
-  position: relative;
-  z-index: 4;
-}
-.voyage-chapter {
-  position: relative;
-  min-height: 120vh;
-  pointer-events: none;
-}
-.voyage-intro {
-  min-height: 145vh;
-}
-.voyage-clouds {
-  min-height: 125vh;
-}
-.voyage-release,
-.voyage-stillness,
-.voyage-reconnect {
-  min-height: 150vh;
-}
-.voyage-surrender {
-  min-height: 130vh;
-}
-.voyage-alignment {
-  min-height: 165vh;
-}
-.voyage-arrival {
-  min-height: 145vh;
-}
-.voyage-retreats {
-  min-height: 150vh;
-}
-.voyage-ending {
-  min-height: 155vh;
-}
-
-.voyage-copy {
-  position: absolute;
-  opacity: var(--op, 0);
-  transition:
-    opacity 0.3s ease,
-    transform 0.6s ease;
-  text-shadow: 0 3px 35px #000c;
-}
-.voyage-copy small {
-  font-size: 8px;
-  letter-spacing: 0.34em;
-  color: #c3b37d;
-}
 .voyage-copy h1,
 .voyage-copy h2,
 .voyage-bigQuote {
@@ -1085,67 +1030,12 @@ footer > div {
 .voyage-copy h2 {
   font-size: clamp(72px, 9vw, 142px);
   line-height: 0.8;
-  margin: 22px 0;
 }
-.voyage-copy em {
-  font-style: italic;
-  color: #a8c6aa;
-}
-.voyage-copy p {
-  font:
-    italic 23px/1.5 "Cormorant Garamond",
-    serif;
-  color: #d4ddd1;
-  max-width: 610px;
-}
-.voyage-copy > span {
-  display: block;
-  margin-top: 28px;
-  font-size: 7px;
-  letter-spacing: 0.23em;
-  color: #c3b991;
-}
-
-.voyage-centered {
-  left: 50%;
-  top: 46%;
-  transform: translate(-50%, -50%);
-  width: min(1100px, 88vw);
-  text-align: center;
-}
-.voyage-left {
-  left: 7vw;
-  top: 26%;
-  width: min(720px, 80vw);
-}
-.voyage-right {
-  right: 7vw;
-  top: 28%;
-  width: min(720px, 80vw);
-  text-align: right;
-}
-.voyage-right p {
-  margin-left: auto;
-}
-.voyage-cta {
-  margin-top: 34px !important;
-  color: #e6e5d5 !important;
-}
-
 .voyage-bigQuote {
   font-size: clamp(44px, 5.5vw, 84px) !important;
   line-height: 0.9 !important;
   color: #f2f1e8 !important;
   max-width: none !important;
-}
-.voyage-clouds .voyage-copy {
-  top: 50%;
-}
-.voyage-clouds .voyage-bigQuote {
-  margin: 7vh 0;
-}
-.voyage-surrender .voyage-copy {
-  top: 48%;
 }
 .voyage-arrivalTitle {
   font-size: clamp(140px, 21vw, 330px) !important;
@@ -1210,21 +1100,6 @@ footer > div {
   color: #bec9bb;
 }
 
-.voyage-ending button {
-  pointer-events: auto;
-  margin-top: 28px;
-  padding: 15px 22px;
-  background: #08130e9a;
-  border: 1px solid #cabb7b59;
-  color: #eef1e7;
-  font-size: 8px;
-  letter-spacing: 0.22em;
-}
-.voyage-signature {
-  margin-top: 14vh !important;
-  color: #97a293 !important;
-}
-
 .voyage-windowOverlay {
   position: fixed;
   z-index: 3;
@@ -1271,16 +1146,6 @@ footer > div {
   }
   .voyage-copy h2 {
     font-size: 16vw;
-  }
-  .voyage-left,
-  .voyage-right {
-    left: 6vw;
-    right: 6vw;
-    width: auto;
-    text-align: left;
-  }
-  .voyage-right p {
-    margin-left: 0;
   }
   .voyage-arrivalTitle {
     font-size: 27vw !important;
@@ -3908,19 +3773,6 @@ a:focus-visible {
   }
   footer h2 {
     margin: 32px 0 48px;
-  }
-  .voyage-story .voyage-chapter {
-    display: grid;
-    align-content: center;
-    min-height: 100svh;
-    padding: 80px 6vw;
-  }
-  .voyage-chapter .voyage-copy {
-    position: relative;
-    inset: auto;
-    width: 100%;
-    transform: none;
-    opacity: 1;
   }
   .voyage-orbitWords {
     display: none;

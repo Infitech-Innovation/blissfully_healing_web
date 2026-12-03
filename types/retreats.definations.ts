@@ -49,6 +49,7 @@ export interface RetreatList {
     category_label: string;
     cover_image: string;
     short_description: string;
+    price: number;
 
 }
 

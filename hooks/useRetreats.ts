@@ -4,8 +4,8 @@ import { FeaturedRetreatListResponse, RetreatDetails, RetreatListResponse, Retre
 
 export const retreatKeys = {
     all: ["retreats"] as const,
-    list: (page: number) => [...retreatKeys.all, "list", page] as const,
-    featured: (page: number) => [...retreatKeys.all, "featured", page] as const,
+    list: () => [...retreatKeys.all, "list"] as const,
+    featured: () => [...retreatKeys.all, "featured"] as const,
     detail: (slug: string) => [...retreatKeys.all, slug] as const,
     registered: ["registred-treats"] as const,
     registeredList: (page: number) => [...retreatKeys.registered, "list", page] as const,
@@ -14,10 +14,10 @@ export const retreatKeys = {
 
 
 // Retreats 
-export const useGetRetreats = (page = 1) => {
+export const useGetRetreats = () => {
     return useQuery<RetreatListResponse>({
-        queryKey: retreatKeys.list(page),
-        queryFn: () => getRetreats(page),
+        queryKey: retreatKeys.list(),
+        queryFn: () => getRetreats(),
         placeholderData: (previousData) => previousData,
         staleTime: 1000 * 60 * 5,
         gcTime: 1000 * 60 * 30,
@@ -36,7 +36,7 @@ export const useRetreatDetails = (slug: string) => {
 
 export const useGetFeaturedRetreats = (page = 1) => {
     return useQuery<FeaturedRetreatListResponse>({
-        queryKey: retreatKeys.featured(page),
+        queryKey: retreatKeys.featured(),
         queryFn: () => getFeaturedRetreats(page),
         placeholderData: (previousData) => previousData,
         staleTime: 1000 * 60 * 5,
