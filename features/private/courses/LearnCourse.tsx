@@ -13,6 +13,7 @@ import {
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import {
+  useCourseDetails,
   useEnrolledCoursesDetails,
   useMarkLessonComplete,
 } from "@/hooks/useCourses";
@@ -54,12 +55,28 @@ function getTextBlocks(blocks: LessonBlocks[]) {
 
 export default function CourseLearningPage({ id }: PageProps) {
   const { data: enrolledData, isLoading } = useEnrolledCoursesDetails(id);
+  const {
+    data: courseDetails,
+    isLoading: isCourseDetailsLoading,
+    isError: isCourseDetailsError,
+    refetch: refetchCourseDetails,
+  } = useCourseDetails(enrolledData?.course?.slug ?? "");
   const markCompleteMutation = useMarkLessonComplete();
 
-  const course = enrolledData?.course;
-  const allLessons = useMemo(
-    () => course?.chapters.flatMap((chapter: Chapter) => chapter.lessons) ?? [],
+  const course = courseDetails ?? enrolledData?.course;
+  const chapters = useMemo(
+    () =>
+      Array.isArray(course?.chapters)
+        ? course.chapters.map((chapter: Chapter) => ({
+            ...chapter,
+            lessons: Array.isArray(chapter.lessons) ? chapter.lessons : [],
+          }))
+        : [],
     [course],
+  );
+  const allLessons = useMemo(
+    () => chapters.flatMap((chapter: Chapter) => chapter.lessons),
+    [chapters],
   );
 
   const [currentLessonId, setCurrentLessonId] = useState<number | null>(null);
@@ -76,7 +93,24 @@ export default function CourseLearningPage({ id }: PageProps) {
     );
   }, [enrolledData?.completed_lesson_ids, optimisticCompletedIds]);
 
-  if (isLoading) return <CourseLearnSkeleton />;
+  if (isLoading || isCourseDetailsLoading) return <CourseLearnSkeleton />;
+
+  if (isCourseDetailsError && !courseDetails && chapters.length === 0) {
+    return (
+      <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#fffaf6] px-4 text-center text-sm text-[#7a6658]">
+        <p>Unable to load this course&apos;s curriculum.</p>
+        <button
+          type="button"
+          onClick={() => {
+            void refetchCourseDetails();
+          }}
+          className="rounded-[4px] bg-[#8f6249] px-4 py-2 font-semibold text-white transition hover:bg-[#744d39]"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
 
   if (!course || allLessons.length === 0) {
     return (
@@ -94,7 +128,7 @@ export default function CourseLearningPage({ id }: PageProps) {
     allLessons.find((lesson: Lesson) => lesson.id === currentLessonId) ??
     defaultLesson;
 
-  const currentChapter = course.chapters.find((chapter: Chapter) =>
+  const currentChapter = chapters.find((chapter: Chapter) =>
     chapter.lessons.some((lesson: Lesson) => lesson.id === activeLesson.id),
   );
 
@@ -315,7 +349,7 @@ export default function CourseLearningPage({ id }: PageProps) {
           </div>
 
           <div className="space-y-6">
-            {course.chapters.map((chapter: Chapter) => (
+            {chapters.map((chapter: Chapter) => (
               <div key={chapter.id} className="space-y-2">
                 <div className="flex items-center justify-between gap-3 border-b border-[#eadfd4]/60 pb-1.5">
                   <span className="truncate font-serif text-xs font-semibold text-[#2f251f]">

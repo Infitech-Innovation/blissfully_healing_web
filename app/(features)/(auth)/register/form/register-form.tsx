@@ -100,9 +100,9 @@ export default function RegisterForm() {
       onSubmit={handleSubmit(onSubmit)}
       className="w-full rounded-lg border border-[#eadfd4] bg-white p-6 space-y-4 shadow-[0_4px_20px_rgba(63,52,44,0.03)]"
     >
-      <h1 className="mb-2 text-center font-serif text-lg font-semibold tracking-wide text-[#3f342c] sm:text-xl">
+      <h3 className="mb-2 text-center font-serif text-lg font-semibold tracking-wide text-[#3f342c] sm:text-xl">
         Create Your Account
-      </h1>
+      </h3>
 
       {/* Row 1: Name Information Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

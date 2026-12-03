@@ -79,7 +79,7 @@ export function LearningProgress({ progress }: PageProps) {
         {/* Individual Active Course Breakdown Track */}
         <div className="pt-2">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#2f251f]">Active Courses</h4>
+            <p className="text-xs font-bold uppercase tracking-wider text-[#2f251f]">Active Courses</p>
             <Link href={`/user/courses`} className="flex items-center gap-0.5 text-xs font-bold uppercase tracking-wider text-[#8f6249] transition-colors hover:text-[#744d39]">
               View all <ChevronRight className="h-3 w-3" />
             </Link>

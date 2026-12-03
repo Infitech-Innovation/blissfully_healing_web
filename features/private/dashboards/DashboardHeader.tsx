@@ -58,9 +58,9 @@ export function DashboardHeader() {
             </Badge>
           </div>
 
-          <h1 className="font-serif text-3xl font-semibold tracking-tight text-[#2f251f] sm:text-4xl">
+          <h2 className="font-serif text-3xl font-semibold tracking-tight text-[#2f251f] sm:text-4xl">
             Welcome back, {user?.first_name} 👋
-          </h1>
+          </h2>
 
           <p className="max-w-md text-sm leading-relaxed text-[#6f5c4f]">
             {currentMessage}

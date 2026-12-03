@@ -200,7 +200,7 @@ export default function MySupportGroupsDashboard() {
               </p>
 
               <Link
-                href="/support-groups"
+                href="/temples/belonging"
                 className="mt-6 inline-flex rounded-lg bg-[#8f6249] px-5 py-3 text-sm font-medium text-white transition hover:bg-[#6f4a36]"
               >
                 Browse Support Groups
@@ -230,7 +230,7 @@ export default function MySupportGroupsDashboard() {
           </div>
 
           <Link
-            href="/support-groups"
+            href="/temples/belonging"
             className="mt-6 inline-flex items-center gap-2 rounded-lg border border-[#eadfd4] bg-white px-6 py-3 text-xs font-bold uppercase tracking-[0.18em] text-[#8f6249] transition hover:border-[#8f6249] sm:mt-0"
           >
             Browse All Groups

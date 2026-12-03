@@ -53,6 +53,8 @@ export default function MyCourseDetail({ id }: PageProps) {
   }
 
   const course = enrolledData.course;
+  const chapters = Array.isArray(course.chapters) ? course.chapters : [];
+  const features = Array.isArray(course.features) ? course.features : [];
   const completedLessonIds = enrolledData?.completed_lesson_ids ?? [];
   const totalLessons = course.lesson_count;
   const completedCount = completedLessonIds.length;
@@ -73,8 +75,10 @@ export default function MyCourseDetail({ id }: PageProps) {
   };
 
   // Find the next lesson to continue (first incomplete lesson)
-  const nextLesson = course.chapters
-    .flatMap((ch) => ch.lessons)
+  const nextLesson = chapters
+    .flatMap((chapter) =>
+      Array.isArray(chapter.lessons) ? chapter.lessons : [],
+    )
     .find((less) => !completedLessonIds.includes(less.id));
 
   return (
@@ -125,9 +129,9 @@ export default function MyCourseDetail({ id }: PageProps) {
 
           {/* Title & meta */}
           <section className="mt-6">
-            <h1 className="text-[30px] font-semibold leading-tight text-[#2f251f]">
+            <h2 className="text-[30px] font-semibold leading-tight text-[#2f251f]">
               {course.title}
-            </h1>
+            </h2>
             <p className="mt-3 text-[16px] leading-7 text-[#6f5c4f]">
               {course.short_description}
             </p>
@@ -150,9 +154,9 @@ export default function MyCourseDetail({ id }: PageProps) {
 
           {/* Description */}
           <section className="mt-8">
-            <h2 className="text-[22px] font-semibold text-[#2f251f]">
+            <h3 className="text-[22px] font-semibold text-[#2f251f]">
               Course Description
-            </h2>
+            </h3>
             <p className="mt-3 text-[16px] leading-[1.75] text-[#6f5c4f]">
               {course.full_description}
             </p>
@@ -160,7 +164,7 @@ export default function MyCourseDetail({ id }: PageProps) {
               Features:
             </p>
             <ul className="mt-3 flex list-disc flex-col gap-[6px] pl-5 text-[15px] text-[#6f5c4f] marker:text-[#8f6249]">
-              {course.features.flatMap((feature) => {
+              {features.flatMap((feature) => {
                 // If the item is a string that looks like a stringified JSON array, parse it
                 if (typeof feature === "string" && feature.startsWith("[")) {
                   try {
@@ -180,22 +184,25 @@ export default function MyCourseDetail({ id }: PageProps) {
           {/* Course content */}
           <section className="mt-8">
             <div className="mb-4 flex items-center justify-between gap-4">
-              <h2 className="text-[22px] font-semibold text-[#2f251f]">
+              <h3 className="text-[22px] font-semibold text-[#2f251f]">
                 Course Content
-              </h2>
+              </h3>
               <p className="text-[13px] text-[#7a6658]">
-                {course.chapters.length} chapters · {completedCount}/
+                {chapters.length} chapters · {completedCount}/
                 {totalLessons} lessons completed
               </p>
             </div>
 
             <div className="flex flex-col gap-3">
-              {course.chapters.map((chapter) => {
+              {chapters.map((chapter) => {
+                const lessons = Array.isArray(chapter.lessons)
+                  ? chapter.lessons
+                  : [];
                 const isOpen = openChapterIds.includes(chapter.id);
-                const chapterCompleted = chapter.lessons.every((l) =>
+                const chapterCompleted = lessons.every((l) =>
                   completedLessonIds.includes(l.id),
                 );
-                const chapterCompletedCount = chapter.lessons.filter((l) =>
+                const chapterCompletedCount = lessons.filter((l) =>
                   completedLessonIds.includes(l.id),
                 ).length;
 
@@ -227,12 +234,12 @@ export default function MyCourseDetail({ id }: PageProps) {
                           {chapter.title}
                         </span>
                         <span className="mt-0.5 block text-[12px] text-[#7a6658]">
-                          {chapterCompletedCount}/{chapter.lessons.length}{" "}
+                          {chapterCompletedCount}/{lessons.length}{" "}
                           lessons completed
                         </span>
                       </span>
                       <span className="hidden text-[13px] text-[#7a6658] sm:block">
-                        {chapterCompletedCount}/{chapter.lessons.length}
+                        {chapterCompletedCount}/{lessons.length}
                       </span>
                       <IconChevronDown
                         size={18}
@@ -246,8 +253,8 @@ export default function MyCourseDetail({ id }: PageProps) {
                         className="border-t border-[#eadfd4]"
                         style={{ borderTopWidth: "0.5px" }}
                       >
-                        {chapter.lessons.length > 0 ? (
-                          chapter.lessons.map((lesson) => {
+                        {lessons.length > 0 ? (
+                          lessons.map((lesson) => {
                             const isLessonCompleted =
                               completedLessonIds.includes(lesson.id);
                             // Highlight the next incomplete lesson as "current"

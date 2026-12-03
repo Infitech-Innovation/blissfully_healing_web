@@ -33,9 +33,9 @@ export function DashboardAnalytics() {
         <section>
           <div className="mb-4 flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+              <h5 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
                 Overview
-              </h2>
+              </h5>
             </div>
           </div>
           <StatsCards stats={dashboard!.overview} />
@@ -44,9 +44,9 @@ export function DashboardAnalytics() {
         {/* Analytics: Progress + Activity */}
         <section>
           <div className="mb-4">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+            <h5 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
               Analytics
-            </h2>
+            </h5>
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <LearningProgress  progress={dashboard!.analytics}/>
@@ -57,9 +57,9 @@ export function DashboardAnalytics() {
         {/* Upcoming Events + Achievements */}
         <section>
           <div className="mb-4">
-            <h2 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
+            <h5 className="text-sm font-semibold uppercase tracking-widest text-muted-foreground">
               Schedule & Milestones
-            </h2>
+            </h5>
           </div>
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             <UpcomingEvents upcomming ={dashboard!.upcoming_events} />

@@ -71,9 +71,9 @@ export function Topbar({ onMenuClick }: TopbarProps) {
       </Button>
 
       <div className="flex min-w-0 items-center gap-3">
-        <h1 className="truncate font-serif text-sm font-semibold tracking-wide text-[#3f342c] sm:text-base">
+        <h5 className="truncate font-serif text-sm font-semibold tracking-wide text-[#3f342c] sm:text-base">
           {pageTitle}
-        </h1>
+        </h5>
       </div>
 
       <div className="ml-auto flex items-center gap-2">

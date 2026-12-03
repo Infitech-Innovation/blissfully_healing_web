@@ -71,9 +71,9 @@ export default function HealingVideosPage() {
                         </div>
 
                         {/* Video Meta Title Block */}
-                        <h1 className="font-serif text-xl font-semibold leading-snug text-[#2f251f] sm:text-2xl pt-1">
+                        <h2 className="font-serif text-xl font-semibold leading-snug text-[#2f251f] sm:text-2xl pt-1">
                             {currentVideo.title}
-                        </h1>
+                        </h2>
 
                         {/* Primary Channel & Interaction Toolbar Row */}
                         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eadfd4]/60 pb-4">
