@@ -6,22 +6,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useDialogScrollLock } from "@/hooks/useDialogScrollLock";
-import { reflectionStyles, reflections, type Reflection } from "./data";
+import { reflectionStyles } from "./data";
 import { eyebrowClass, fontDisplay, textLinkClass } from "./styles";
+import type { VideoAsset } from "@/types/videos.definations";
 
 export function ReflectionPoolSection({
-  activeReflection,
   activeVideo,
   onSelect,
   onClose,
+  videos = [],
 }: {
-  activeReflection: Reflection | null;
   activeVideo: number | null;
   onSelect: (index: number) => void;
   onClose: () => void;
+  videos: VideoAsset[];
 }) {
-  const nextReflectionIndex =
-    activeVideo !== null ? (activeVideo + 1) % reflections.length : 0;
+  const visibleVideos = videos.slice(0, 3);
+  const activeVideoData =
+    activeVideo !== null ? (visibleVideos[activeVideo] ?? null) : null;
 
   return (
     <section
@@ -46,13 +48,13 @@ export function ReflectionPoolSection({
       </div>
 
       <div className="mx-auto grid max-w-[82rem] grid-cols-3 gap-[clamp(1rem,2.5vw,2.5rem)] [perspective:1200px] max-[900px]:max-w-[34rem] max-[900px]:grid-cols-1">
-        {reflections.map((reflection, index) => {
+        {visibleVideos.map((video, index) => {
           const style = reflectionStyles[index % reflectionStyles.length];
 
           return (
             <motion.article
               className="group relative min-h-[36rem] overflow-hidden border border-[var(--reflection-accent)] bg-[linear-gradient(140deg,rgba(255,255,255,0.035),color-mix(in_srgb,var(--reflection-accent)_13%,transparent)),#0d0d0d] shadow-[inset_0_0_60px_rgba(255,255,255,0.015),0_30px_80px_rgba(0,0,0,0.4)] [clip-path:polygon(8%_0,92%_0,100%_5%,100%_100%,0_100%,0_5%)] max-[900px]:min-h-[31rem]"
-              key={reflection.title}
+              key={video.title}
               style={
                 {
                   "--reflection-accent": style.accent,
@@ -63,8 +65,8 @@ export function ReflectionPoolSection({
               whileHover={{ y: -10 }}
             >
               <Image
-                src={reflection.poster}
-                alt=""
+                src={video.thumbnail_image || "/images/bg.webp"}
+                alt={video.title}
                 fill
                 sizes="(min-width: 1024px) 33vw, (min-width: 900px) 50vw, 100vw"
                 className="object-cover opacity-55 saturate-[0.72] transition duration-700 group-hover:scale-105 group-hover:opacity-75"
@@ -74,7 +76,7 @@ export function ReflectionPoolSection({
                 type="button"
                 onClick={() => onSelect(index)}
                 className="absolute left-1/2 top-[42%] z-[3] grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-[var(--reflection-accent)] bg-black/45 text-[#f7ead0] shadow-[0_0_40px_var(--reflection-glow)] backdrop-blur transition group-hover:scale-105 group-hover:bg-black/60"
-                aria-label={`Play ${reflection.title}`}
+                aria-label={`Play ${video.title}`}
               >
                 <Play className="ml-1 size-8 fill-current" />
               </button>
@@ -85,13 +87,10 @@ export function ReflectionPoolSection({
               </span>
               <span className="absolute right-[20%] top-0 z-[2] h-[55%] w-px rotate-[13deg] bg-linear-to-b from-transparent via-[var(--reflection-accent)] to-transparent opacity-45 transition duration-[600ms] group-hover:opacity-100 group-hover:shadow-[0_0_18px_var(--reflection-accent)]" />
               <div className="absolute bottom-[2.4rem] left-8 right-8 z-[2]">
-                <small className="text-[0.6rem] uppercase tracking-[0.18em] text-[#c8bca9]">
-                  {reflection.duration}
-                </small>
                 <h3
                   className={`${fontDisplay} my-[0.8rem] mb-6 text-[2.5rem] font-normal leading-[0.95] text-[#fff4df]`}
                 >
-                  {reflection.title}
+                  {video.title}
                 </h3>
                 <Button
                   size="sm"
@@ -123,11 +122,16 @@ export function ReflectionPoolSection({
       </div>
 
       <AnimatePresence>
-        {activeReflection && (
+        {activeVideoData && (
           <ReflectionModal
-            reflection={activeReflection}
+            video={activeVideoData}
             onClose={onClose}
-            onNext={() => onSelect(nextReflectionIndex)}
+            onNext={() => {
+              if (activeVideo !== null && visibleVideos.length > 1) {
+                onSelect((activeVideo + 1) % visibleVideos.length);
+              }
+            }}
+            hasNext={visibleVideos.length > 1}
           />
         )}
       </AnimatePresence>
@@ -136,13 +140,15 @@ export function ReflectionPoolSection({
 }
 
 function ReflectionModal({
-  reflection,
+  video,
   onClose,
   onNext,
+  hasNext,
 }: {
-  reflection: Reflection;
+  video: VideoAsset;
   onClose: () => void;
   onNext: () => void;
+  hasNext: boolean;
 }) {
   useDialogScrollLock(onClose);
 
@@ -169,8 +175,8 @@ function ReflectionModal({
         <div className="relative aspect-video w-full shrink-0 bg-black md:aspect-auto md:h-full md:w-[60%] lg:w-[68%]">
           <iframe
             className="h-full w-full border-0"
-            title={reflection.title}
-            src={`https://www.youtube-nocookie.com/embed/${reflection.youtubeId}?autoplay=1&rel=0`}
+            title={video.title}
+            src={video.embed_url}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
@@ -186,25 +192,29 @@ function ReflectionModal({
               id="reflection-title"
               className={`${fontDisplay} mt-4 text-3xl font-normal leading-tight tracking-wide text-[#1c1a16] md:text-4xl`}
             >
-              {reflection.title}
+              {video.title}
             </h2>
-            <p className="mt-4 text-sm font-light leading-relaxed text-[#6d6256]">
-              Sit with this teaching in full screen presence. When you are
-              complete, close the chamber or move to the next reflection.
-            </p>
+            {video.description && (
+              <p className="mt-4 text-sm font-light leading-relaxed text-[#6d6256]">
+                {video.description}
+              </p>
+            )}
             <p className="mt-6 text-[0.62rem] uppercase tracking-[0.18em] text-[#9f7431]">
-              {reflection.duration}
+              {video.duration_minutes} minute
+              {video.duration_minutes === 1 ? "" : "s"}
             </p>
           </div>
 
           <div className="mt-8 flex flex-col gap-3">
-            <button
-              type="button"
-              onClick={onNext}
-              className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-[#ead8b5] text-sm font-normal text-[#2b251a] transition hover:bg-[#e2cda4]"
-            >
-              Next Reflection
-            </button>
+            {hasNext && (
+              <button
+                type="button"
+                onClick={onNext}
+                className="inline-flex h-12 w-full items-center justify-center rounded-lg bg-[#ead8b5] text-sm font-normal text-[#2b251a] transition hover:bg-[#e2cda4]"
+              >
+                Next Video
+              </button>
+            )}
             <button
               type="button"
               onClick={onClose}
@@ -225,6 +235,6 @@ function ReflectionModal({
         </div>
       </motion.article>
     </motion.div>,
-    document.body
+    document.body,
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { createPortal } from "react-dom";
 import Image from "next/image";
@@ -13,13 +13,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useDialogScrollLock } from "@/hooks/useDialogScrollLock";
-import { cn } from "@/lib/utils";
-import {
-  publicVideos,
-  videoCategories,
-  type PublicVideo,
-  type VideoCategory,
-} from "./video-data";
+import { useVideosListQuery } from "@/hooks/useVideos";
+import type { VideoAsset } from "@/types/videos.definations";
 
 const fontDisplay = "font-[family-name:var(--font-moriah-riona)]";
 const textLinkClass =
@@ -43,17 +38,30 @@ const reflectionStyles = [
 ];
 
 export default function PublicVideosPage() {
-  const [activeCategory, setActiveCategory] = useState<VideoCategory>("All");
-  const [activeVideo, setActiveVideo] = useState<PublicVideo | null>(null);
+  const { data, isLoading, isError, error, refetch } = useVideosListQuery(1);
+  const [activeVideo, setActiveVideo] = useState<VideoAsset | null>(null);
+  const playlist = data?.results ?? [];
 
-  const filteredVideos = useMemo(() => {
-    if (activeCategory === "All") return publicVideos;
-    return publicVideos.filter((video) => video.category === activeCategory);
-  }, [activeCategory]);
+  if (isLoading) return <VideoLibrarySkeleton />;
 
-  const selectCategory = (category: VideoCategory) => {
-    setActiveCategory(category);
-  };
+  if (isError) {
+    return (
+      <main className="grid min-h-screen place-items-center bg-[#050505] px-5 text-center text-[#f1eadf]">
+        <div className="max-w-lg rounded-2xl border border-[#c6a15b3d] bg-[#0b0907] p-8">
+          <p role="alert" className="text-sm leading-6 text-[#d5ccbf]">
+            Unable to load the video library: {error.message}
+          </p>
+          <button
+            type="button"
+            onClick={() => void refetch()}
+            className="mt-6 rounded-full border border-[#c6a15b] px-5 py-2 text-xs font-bold uppercase tracking-[0.14em] text-[#dac69c] transition hover:bg-[#c6a15b] hover:text-[#050505]"
+          >
+            Try again
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-[#050505] text-[#f1eadf]">
@@ -122,35 +130,26 @@ export default function PublicVideosPage() {
                 Practices for the moment you are in.
               </h3>
             </div>
-          </div>
-
-          <div className="mb-6 flex flex-wrap gap-2">
-            {videoCategories.map((category) => (
-              <button
-                key={category}
-                type="button"
-                onClick={() => selectCategory(category)}
-                className={cn(
-                  "rounded-full border px-4 py-2 text-xs font-bold uppercase tracking-[0.14em] transition",
-                  activeCategory === category
-                    ? "border-[#c6a15b] bg-[#c6a15b] text-[#050505]"
-                    : "border-[#c6a15b3d] bg-transparent text-[#c9bdac] hover:border-[#c6a15b] hover:bg-[#c6a15b14] hover:text-white"
-                )}
-              >
-                {category}
-              </button>
-            ))}
+            <p className="text-sm text-[#c9bdac]">
+              {playlist.length} {playlist.length === 1 ? "video" : "videos"}
+            </p>
           </div>
 
           <div className="mx-auto grid max-w-[82rem] grid-cols-3 gap-[clamp(1rem,2.5vw,2.5rem)] [perspective:1200px] max-[900px]:max-w-[34rem] max-[900px]:grid-cols-1">
-            {filteredVideos.map((video) => (
-              <VideoCard
-                key={video.id}
-                video={video}
-                index={publicVideos.findIndex((item) => item.id === video.id)}
-                onSelect={() => setActiveVideo(video)}
-              />
-            ))}
+            {playlist.length > 0 ? (
+              playlist.map((video, index) => (
+                <VideoCard
+                  key={video.id}
+                  video={video}
+                  index={index}
+                  onSelect={() => setActiveVideo(video)}
+                />
+              ))
+            ) : (
+              <p className="col-span-full rounded-2xl border border-[#c6a15b3d] bg-[#0b0907]/80 px-6 py-16 text-center text-[#d5ccbf]">
+                No videos are available yet.
+              </p>
+            )}
           </div>
         </div>
 
@@ -160,10 +159,11 @@ export default function PublicVideosPage() {
               video={activeVideo}
               onClose={() => setActiveVideo(null)}
               onNext={() => {
-                const currentIndex = publicVideos.findIndex(
-                  (video) => video.id === activeVideo.id
+                const currentIndex = playlist.findIndex(
+                  (video) => video.id === activeVideo.id,
                 );
-                setActiveVideo(publicVideos[(currentIndex + 1) % publicVideos.length]);
+                const nextIndex = (currentIndex + 1) % playlist.length;
+                setActiveVideo(playlist[nextIndex] ?? null);
               }}
             />
           )}
@@ -204,7 +204,7 @@ function VideoModal({
   onClose,
   onNext,
 }: {
-  video: PublicVideo;
+  video: VideoAsset;
   onClose: () => void;
   onNext: () => void;
 }) {
@@ -234,7 +234,7 @@ function VideoModal({
           <iframe
             className="h-full w-full border-0"
             title={video.title}
-            src={`https://www.youtube-nocookie.com/embed/${video.youtubeId}?autoplay=1&rel=0`}
+            src={video.embed_url}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
@@ -256,7 +256,8 @@ function VideoModal({
               {video.description}
             </p>
             <p className="mt-6 text-[0.62rem] uppercase tracking-[0.18em] text-[#9f7431]">
-              {video.duration} / {video.category}
+              {video.duration_minutes} minute
+              {video.duration_minutes === 1 ? "" : "s"}
             </p>
           </div>
 
@@ -297,7 +298,7 @@ function VideoCard({
   index,
   onSelect,
 }: {
-  video: PublicVideo;
+  video: VideoAsset;
   index: number;
   onSelect: () => void;
 }) {
@@ -316,11 +317,12 @@ function VideoCard({
       whileHover={{ y: -10 }}
     >
       <Image
-        src={video.poster}
-        alt=""
+        src={video.thumbnail_image || "/images/bg.webp"}
+        alt={video.thumbnail_image ? video.title : ""}
         fill
         sizes="(min-width: 1024px) 33vw, (min-width: 900px) 50vw, 100vw"
         className="object-cover opacity-55 saturate-[0.72] transition duration-700 group-hover:scale-105 group-hover:opacity-75"
+        unoptimized={Boolean(video.thumbnail_image?.startsWith("http"))}
       />
       <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.2),rgba(5,5,5,0.72)_54%,rgba(5,5,5,0.96)),radial-gradient(circle_at_50%_34%,var(--reflection-glow),transparent_17rem)]" />
       <button
@@ -339,7 +341,7 @@ function VideoCard({
       <span className="absolute right-[20%] top-0 z-[2] h-[55%] w-px rotate-[13deg] bg-linear-to-b from-transparent via-[var(--reflection-accent)] to-transparent opacity-45 transition duration-[600ms] group-hover:opacity-100 group-hover:shadow-[0_0_18px_var(--reflection-accent)]" />
       <div className="absolute bottom-[2.4rem] left-8 right-8 z-[2]">
         <small className="text-[0.6rem] uppercase tracking-[0.18em] text-[#c8bca9]">
-          {video.duration}
+          {video.duration_minutes} min
         </small>
         <h3
           className={`${fontDisplay} my-[0.8rem] mb-6 text-[2.5rem] font-normal leading-[0.95] text-[#fff4df]`}
@@ -353,9 +355,49 @@ function VideoCard({
           onClick={onSelect}
         >
           <Play className="mr-2 size-3.5" />
-          Enter Reflection
+          Watch Video
         </Button>
       </div>
     </motion.article>
+  );
+}
+
+function VideoLibrarySkeleton() {
+  return (
+    <main className="min-h-screen bg-[#050505] text-[#f1eadf]" aria-label="Loading videos" aria-busy="true">
+      <section className="relative min-h-[92svh] overflow-hidden bg-[#050505] px-4 pb-16 pt-24 text-white sm:px-6 lg:px-8">
+        <Image
+          src="/images/bg.webp"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover opacity-40 saturate-[0.72]"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,5,5,0.58),#050505_78%)]" />
+        <div className="relative mx-auto flex min-h-[72svh] max-w-4xl flex-col items-center justify-center gap-6 text-center">
+          <div className="h-4 w-32 animate-pulse rounded bg-white/15" />
+          <div className="h-20 w-full max-w-2xl animate-pulse rounded-lg bg-white/10 sm:h-28" />
+          <div className="h-5 w-full max-w-xl animate-pulse rounded bg-white/10" />
+          <div className="h-5 w-4/5 max-w-lg animate-pulse rounded bg-white/10" />
+        </div>
+      </section>
+      <section className="px-4 py-20 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 space-y-3">
+            <div className="h-3 w-28 animate-pulse rounded bg-[#c6a15b3d]" />
+            <div className="h-12 w-full max-w-3xl animate-pulse rounded bg-white/10" />
+          </div>
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+            {[1, 2, 3].map((item) => (
+              <div
+                key={item}
+                className="aspect-[3/4] animate-pulse rounded-lg border border-[#c6a15b3d] bg-white/5"
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

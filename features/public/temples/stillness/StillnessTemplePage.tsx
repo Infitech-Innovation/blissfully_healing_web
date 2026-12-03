@@ -2,16 +2,19 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { ArchiveSection } from "./ArchiveSection";
+import ArchiveSection, { ArchiveSkeletonSection } from "./ArchiveSection";
 import { ArrivalSection } from "./ArrivalSection";
 import { FinalPassageSection } from "./FinalPassageSection";
 import { ReflectionPoolSection } from "./ReflectionPoolSection";
 import { SilenceSection } from "./SilenceSection";
 import { TempleHeader } from "./TempleHeader";
 import { WisdomSection } from "./WisdomSection";
-import { quotes, reflections } from "./data";
+import { quotes } from "./data";
 import { noiseBackground } from "./styles";
 import { useStillnessTempleEffects } from "./useStillnessTemple";
+import { useGetVideos } from "@/hooks/useVideos";
+import { useFeaturedBlogs } from "@/hooks/useBlogs";
+import VideoSanctuarySkeleton from "@/components/skeleton/VideoSanctuary";
 
 export default function StillnessTemplePage() {
   const [quiet, setQuiet] = useState(false);
@@ -19,9 +22,6 @@ export default function StillnessTemplePage() {
   const [quoteIndex, setQuoteIndex] = useState(0);
   const [soundOn, setSoundOn] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
-
-  const activeReflection =
-    activeVideo !== null ? reflections[activeVideo] : null;
 
   useStillnessTempleEffects({ quiet, soundOn, audioRef });
 
@@ -52,6 +52,9 @@ export default function StillnessTemplePage() {
     }
   };
 
+  const { data: videos, isLoading: isVideoLoading } = useGetVideos();
+  const { data: FeaturedBlogData, isLoading: isBlogLoading } =
+    useFeaturedBlogs();
   return (
     <main className="relative overflow-x-hidden bg-[#050505] text-[#f1eadf]">
       <audio ref={audioRef} src="/audio/temple-ambience.mp3" loop />
@@ -78,13 +81,22 @@ export default function StillnessTemplePage() {
           onToggleQuiet={handleToggleMeditationMode}
         />
         <SilenceSection />
-        <ReflectionPoolSection
-          activeReflection={activeReflection}
-          activeVideo={activeVideo}
-          onSelect={setActiveVideo}
-          onClose={() => setActiveVideo(null)}
-        />
-        <ArchiveSection />
+        {isVideoLoading ? (
+          <VideoSanctuarySkeleton />
+        ) : (
+          <ReflectionPoolSection
+            videos={videos?.results ?? []}
+            activeVideo={activeVideo}
+            onSelect={setActiveVideo}
+            onClose={() => setActiveVideo(null)}
+          />
+        )}
+        {isBlogLoading ? (
+          <ArchiveSkeletonSection />
+        ) : (
+          <ArchiveSection blogs={FeaturedBlogData?.results} />
+        )}
+
         <WisdomSection quoteIndex={quoteIndex} />
         <FinalPassageSection />
       </div>

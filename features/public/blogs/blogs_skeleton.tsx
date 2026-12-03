@@ -1,8 +1,7 @@
-import { Crown, Feather } from "lucide-react";
+import { Feather, Search } from "lucide-react";
 import { CornerFlourish } from "@/features/public/shop/ShopCard";
-import styles from "@/features/public/ebooks/LibraryCard.module.css";
 
-const skeletonCategories = ["w-24", "w-20", "w-28", "w-24"];
+const skeletonCategories = ["w-24", "w-24", "w-20", "w-28", "w-24"];
 const skeletonCards = [1, 2, 3, 4, 5, 6];
 const fontDisplay = "font-[family-name:var(--font-moriah-riona)]";
 
@@ -17,26 +16,29 @@ function SkeletonBlock({ className }: { className: string }) {
 
 function BlogSkeletonCard() {
   return (
-    <article className={styles.card} aria-hidden="true">
-      <div className={styles.badge}><Crown size={44} strokeWidth={1.4} /></div>
-      <CornerFlourish className={styles.topLeft} />
-      <CornerFlourish className={styles.topRight} />
-      <CornerFlourish className={styles.bottomLeft} />
-      <CornerFlourish className={styles.bottomRight} />
-      <SkeletonBlock className={styles.productImage} />
-      <div className={styles.content}>
+    <article
+      className="relative isolate flex min-w-0 flex-col rounded-[7px] border border-[#c7a05d] bg-[radial-gradient(ellipse_at_top,#201b13,#0a0908_75%)] px-5 pb-5 pt-8 text-[#ead8b5] md:px-6"
+      aria-hidden="true"
+    >
+      <CornerFlourish className="pointer-events-none absolute left-3 top-3 z-10 size-14 fill-none stroke-[#c7a05d] stroke-[2.4]" />
+      <CornerFlourish className="pointer-events-none absolute right-3 top-3 z-10 size-14 -scale-x-100 fill-none stroke-[#c7a05d] stroke-[2.4]" />
+      <SkeletonBlock className="relative aspect-[1.31] w-full overflow-hidden rounded-[50%_50%_11%_11%/28%_28%_15%_15%] border-2 border-[#c7a05d] bg-[radial-gradient(ellipse_at_top,#201b13,#0a0908)] shadow-[0_0_0_2px_#806940]" />
+      <div className="relative flex flex-1 flex-col items-center px-0 pb-2 pt-4 text-center">
         <div className="mb-2 w-full space-y-2">
           <SkeletonBlock className="mx-auto h-7 w-11/12" />
           <SkeletonBlock className="mx-auto h-7 w-8/12" />
         </div>
         <SkeletonBlock className="h-[17px] w-28" />
-        <div className={styles.divider}><Crown size={26} strokeWidth={1.4} /></div>
+        <div
+          className="mx-auto my-2.5 flex w-full max-w-[400px] items-center gap-2.5 before:h-px before:flex-1 before:bg-[linear-gradient(90deg,transparent,#c7a05d)] after:h-px after:flex-1 after:bg-[linear-gradient(90deg,#c7a05d,transparent)]"
+          aria-hidden="true"
+        />
         <div className="mb-5 w-full space-y-3">
           <SkeletonBlock className="h-5 w-full" />
           <SkeletonBlock className="mx-auto h-5 w-11/12" />
           <SkeletonBlock className="mx-auto h-5 w-8/12" />
         </div>
-        <div className={`${styles.button} mt-auto`}><SkeletonBlock className="h-4 w-full" /></div>
+        <SkeletonBlock className="mt-auto min-h-12 w-[min(270px,calc(100%-30px))] rounded-[20px_8px] border border-[#c7a05d] bg-[linear-gradient(#201b13,#0a0908)]" />
       </div>
     </article>
   );
@@ -77,11 +79,17 @@ export function BlogSectionSkeleton() {
                 />
               ))}
             </div>
-            <SkeletonBlock className="mt-6 h-6 w-40" />
+            <div className="mt-6 inline-flex items-center gap-2 border-b border-[#dac69c] pb-1.5">
+              <SkeletonBlock className="h-4 w-32" />
+              <div className="size-3.5 rounded-sm border border-[#f0d6a0]/50" aria-hidden="true" />
+            </div>
           </div>
         </div>
       </section>
-      <section className="px-4 py-14 sm:px-6 lg:px-8">
+      <section
+        id="journal-library"
+        className="px-4 py-14 sm:px-6 lg:px-8"
+      >
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
             <div>
@@ -90,9 +98,12 @@ export function BlogSectionSkeleton() {
                 Explore the latest reflections.
               </h2>
             </div>
-            <SkeletonBlock className="h-10 w-28 rounded-full" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#c6a15b3d] bg-[#c6a15b12] px-4 py-2 text-sm text-[#d5ccbf]">
+              <Search className="size-4 text-[#c6a15b]" aria-hidden="true" />
+              <SkeletonBlock className="h-4 w-14" />
+            </div>
           </div>
-          <div className={`${styles.collection} mx-auto max-w-[82rem]`}>
+          <div className="mx-auto grid max-w-[82rem] grid-cols-1 gap-16 px-1 pt-10 md:grid-cols-2 lg:grid-cols-3 lg:gap-x-7">
             {skeletonCards.map((item) => <BlogSkeletonCard key={item} />)}
           </div>
         </div>
