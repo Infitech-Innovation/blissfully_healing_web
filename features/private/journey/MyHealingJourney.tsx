@@ -3,13 +3,47 @@
 import { useState } from "react";
 import { Heart, Feather, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { historicalReflections, journeyTimeline } from "@/types/journey.definations";
+import { useHealingJourney } from "@/hooks/useHealingJourney";
+import type { JourneyCat } from "@/types/journey.definations";
 
 export default function MyHealingJourney() {
-  const [activeCategory, setActiveCategory] = useState<"all" | "retreat" | "course" | "circle">("all");
+  const [activeCategory, setActiveCategory] = useState<"all" | JourneyCat>(
+    "all",
+  );
+  const { data, error, isError, isLoading, refetch } = useHealingJourney();
 
-  const filteredTimeline = journeyTimeline.filter(
-    (item) => activeCategory === "all" || item.category === activeCategory
+  if (isLoading) {
+    return (
+      <section
+        aria-busy="true"
+        className="flex min-h-screen items-center justify-center bg-[#fffaf6] px-4 text-sm text-[#6f5c4f]"
+      >
+        Loading your healing journey...
+      </section>
+    );
+  }
+
+  if (isError || !data) {
+    return (
+      <section className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#fffaf6] px-4 text-center text-sm text-[#6f5c4f]">
+        <p role="alert">
+          {error?.message ?? "Unable to load your healing journey."}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            void refetch();
+          }}
+          className="rounded-[4px] bg-[#8f6249] px-4 py-2 font-semibold text-white transition hover:bg-[#744d39]"
+        >
+          Try again
+        </button>
+      </section>
+    );
+  }
+
+  const filteredTimeline = data.journeyTimeline.filter(
+    (item) => activeCategory === "all" || item.category === activeCategory,
   );
 
   return (
@@ -40,7 +74,7 @@ export default function MyHealingJourney() {
             {/* Timeline Filters */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eadfd4]/60 pb-4">
               <div className="flex flex-wrap gap-2">
-                {(["all", "retreat", "course", "circle"] as const).map((cat) => (
+                {(["all", "retreat", "course", "circle", "reflection"] as const).map((cat) => (
                   <button
                     key={cat}
                     onClick={() => setActiveCategory(cat)}
@@ -60,6 +94,11 @@ export default function MyHealingJourney() {
 
             {/* Custom Organic Timeline Trace */}
             <div className="relative border-l border-[#eadfd4] pl-6 ml-4 space-y-10">
+              {filteredTimeline.length === 0 && (
+                <p className="text-sm text-[#6f5c4f]">
+                  No journey milestones have been recorded yet.
+                </p>
+              )}
               {filteredTimeline.map((milestone) => (
                 <div key={milestone.id} className="relative group">
                   
@@ -111,7 +150,12 @@ export default function MyHealingJourney() {
               </div>
 
               <div className="space-y-6">
-                {historicalReflections.map((log) => (
+                {data.historicalReflections.length === 0 && (
+                  <p className="text-xs text-[#6f5c4f]">
+                    No reflections have been recorded yet.
+                  </p>
+                )}
+                {data.historicalReflections.map((log) => (
                   <div key={log.id} className="space-y-2.5 text-xs">
                     <div className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-[#b28b67]">
                       <CalendarDays size={12} />
