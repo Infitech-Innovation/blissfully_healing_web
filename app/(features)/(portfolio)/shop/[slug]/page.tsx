@@ -1,7 +1,7 @@
 "use client";
 
 import EbookDetailSkeleton from "@/components/skeleton/EbookDetails";
-import EbookDetailsView from "@/features/public/ebooks/EbookDetailsView";
+import ShopDetailsView from "@/features/public/shop/ShopDetailsPage";
 import { useEbookDetails } from "@/hooks/useEbooks";
 // import { getEbooks } from "@/services/endpoints/ebooks.endpoints";
 import { useParams, notFound } from "next/navigation";
@@ -26,5 +26,5 @@ export default function EbookDetailsPage() {
         notFound();
     }
 
-    return <EbookDetailsView ebook={ebook} />;
+    return <ShopDetailsView ebook={ebook} />;
 }
