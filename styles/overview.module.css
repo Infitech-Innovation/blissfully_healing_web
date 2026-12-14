@@ -202,34 +202,41 @@
 }
 
 .enterButton {
-  display: flex;
-  width: clamp(7rem, 27vw, 9.25rem);
-  height: clamp(7rem, 27vw, 9.25rem);
-  align-items: center;
-  justify-content: center;
-  border: clamp(0.18rem, 0.7vw, 0.25rem) solid #d4af37;
-  border-radius: 999px;
-  background: rgba(9, 34, 14, 0.95);
-  color: #d4af37;
-  box-shadow: 0 22px 52px rgba(0, 0, 0, 0.36);
-  font-size: clamp(0.72rem, 2.1vw, 0.875rem);
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  line-height: 1.35;
-  text-align: center;
-  text-transform: uppercase;
+  display: block;
+  width: min(100%, 437px);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  isolation: isolate;
   transition:
-    transform 180ms ease,
-    background-color 180ms ease,
-    color 180ms ease,
-    box-shadow 180ms ease;
+    transform 180ms ease;
 }
 
 .enterButton:hover {
   transform: scale(1.05);
-  background: #d4af37;
-  color: #09220e;
-  box-shadow: 0 0 25px rgba(210, 180, 80, 0.5);
+}
+
+.enterButton:active {
+  transform: scale(0.97);
+}
+
+.enterButton:focus-visible {
+  outline: 3px solid #d4af37;
+  outline-offset: 5px;
+}
+
+.enterSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.enterSvg text {
+  font: bold 19px Georgia, serif;
+  text-anchor: middle;
+  fill: white;
 }
 
 .scroll {

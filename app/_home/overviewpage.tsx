@@ -89,7 +89,10 @@ export default function HomeOverviewPage() {
       gsap.set(letterWrapRef.current, {
         height: letterRef.current?.offsetHeight ?? "auto",
       });
-      gsap.set(closedScrollRef.current, { autoAlpha: 0, pointerEvents: "none" });
+      gsap.set(closedScrollRef.current, {
+        autoAlpha: 0,
+        pointerEvents: "none",
+      });
       gsap.set(letterRef.current, {
         autoAlpha: 1,
         pointerEvents: "auto",
@@ -231,7 +234,10 @@ export default function HomeOverviewPage() {
   return (
     <>
       {loading && (
-        <div data-testid="loading-overlay" className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0d0d0d]">
+        <div
+          data-testid="loading-overlay"
+          className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#0d0d0d]"
+        >
           <div className="text-center">
             <Image
               src="/images/bh_logo.webp"
@@ -248,7 +254,10 @@ export default function HomeOverviewPage() {
         </div>
       )}
 
-      <main ref={rootRef} className={`${styles.page} public-typography relative overflow-hidden`}>
+      <main
+        ref={rootRef}
+        className={`${styles.page} public-typography relative overflow-hidden`}
+      >
         <section className={styles.stage}>
           <div className={styles.hero}>
             <div className="w-full">
@@ -322,30 +331,27 @@ export default function HomeOverviewPage() {
                     <p className="mt-2">
                       Your sovereignty is innate, like the geometry of the
                       heart. Growth and expansion happen when conditions are
-                      right, not through forced effort. Blissfully Healing honors
-                      your past shadows as grounding forces that allow your
-                      spirit to rise, embracing the ease of true
+                      right, not through forced effort. Blissfully Healing
+                      honors your past shadows as grounding forces that allow
+                      your spirit to rise, embracing the ease of true
                       self-sovereignty.
                     </p>
                     <p className="mt-2">
                       To guide this journey, six unique Sanctuaries have been
-                      curated - each a sacred container supporting your evolution
-                      at every stage:
+                      curated - each a sacred container supporting your
+                      evolution at every stage:
                     </p>
 
                     <p className="mt-5">
-                      <b className={styles.sanctuaryHeading}>
-                        Our Sanctuaries
-                      </b>
+                      <b className={styles.sanctuaryHeading}>Our Sanctuaries</b>
                     </p>
 
                     <ol className={styles.sanctuaryList}>
                       <li>
                         <p>
-                          <b>Sanctuary of Stillness:</b> A space of
-                          transcendent holding and silence. Through breath and
-                          guided stillness, we clear your field to reveal your
-                          center.
+                          <b>Sanctuary of Stillness:</b> A space of transcendent
+                          holding and silence. Through breath and guided
+                          stillness, we clear your field to reveal your center.
                         </p>
                       </li>
 
@@ -397,10 +403,118 @@ export default function HomeOverviewPage() {
             <button
               onClick={handleEnterSanctuary}
               className={styles.enterButton}
+              aria-label="Enter Sanctuary"
             >
-              Enter
-              <br />
-              Sanctuary
+              <svg
+                className={styles.enterSvg}
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 437 194"
+                role="img"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="sanctuary-gold">
+                    <stop stopColor="#a46c20" />
+                    <stop offset=".2" stopColor="#d5a84a" />
+                    <stop offset=".42" stopColor="#fff6a1" />
+                    <stop offset=".63" stopColor="#c48b31" />
+                    <stop offset="1" stopColor="#e7c466" />
+                  </linearGradient>
+                  <linearGradient id="sanctuary-bevel" x2="0" y2="1">
+                    <stop stopColor="#fff" stopOpacity=".24" />
+                    <stop offset=".12" stopOpacity=".15" />
+                    <stop offset=".19" stopColor="#fff" stopOpacity=".28" />
+                    <stop offset=".21" stopOpacity=".32" />
+                    <stop offset=".46" stopOpacity="0" />
+                    <stop offset=".73" stopOpacity="0" />
+                    <stop offset=".83" stopColor="#fff" stopOpacity=".22" />
+                    <stop offset=".89" stopOpacity=".13" />
+                    <stop offset="1" stopOpacity="0" />
+                  </linearGradient>
+                  <path
+                    id="sanctuary-scroll"
+                    d="M144 -34 Q174 -21 190 -38 C206 -54 220 -40 210 -32 C204 -27 197 -36 205 -38 C200 -35 205 -30 209 -34 C216 -42 204 -48 193 -36 Q177 -19 144 -34"
+                  />
+                  <g id="sanctuary-crest">
+                    <use href="#sanctuary-scroll" />
+                    <use
+                      href="#sanctuary-scroll"
+                      transform="translate(428) scale(-1 1)"
+                    />
+                    <path d="M214 -45 Q210 -54 203 -55 L210 -54 207 -60 213 -53 214 -64 216 -53 221 -60 218 -54 225 -55 Q218 -52 214 -45" />
+                  </g>
+                  <g
+                    id="sanctuary-wing"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                  >
+                    <path d="M127 -36 C119 -24 100 -32 104 -19 Q108 -13 106 -21 Q104 -25 94 -24 M102 -5 C89 -30 76 -19 102 0 C79 -10 83 -24 79 -11 Q77 -5 96 1 M94 1 C82 1 74 -12 69 -2 Q74 0 69 4 C74 12 82 1 94 1" />
+                    <path d="M88 1 Q82 -1 78 -10" />
+                  </g>
+                  <g id="sanctuary-ornament">
+                    <use href="#sanctuary-crest" />
+                    <use href="#sanctuary-crest" transform="scale(1 -1)" />
+                    <use href="#sanctuary-wing" />
+                    <use
+                      href="#sanctuary-wing"
+                      transform="translate(0 2) scale(1 -1)"
+                    />
+                    <use
+                      href="#sanctuary-wing"
+                      transform="translate(437) scale(-1 1)"
+                    />
+                    <use
+                      href="#sanctuary-wing"
+                      transform="translate(437 2) scale(-1 -1)"
+                    />
+                    <rect
+                      x="106"
+                      y="-26"
+                      width="224"
+                      height="52"
+                      rx="26"
+                      stroke="currentColor"
+                    />
+                    <rect
+                      x="109"
+                      y="-23"
+                      width="218"
+                      height="46"
+                      rx="23"
+                      fill="currentColor"
+                      opacity=".48"
+                    />
+                    <rect
+                      x="115"
+                      y="-17"
+                      width="207"
+                      height="34"
+                      rx="17"
+                      fill="currentColor"
+                      fillOpacity=".69"
+                    />
+                    <rect
+                      x="106"
+                      y="-26"
+                      width="224"
+                      height="52"
+                      rx="26"
+                      fill="url(#sanctuary-bevel)"
+                    />
+                  </g>
+                </defs>
+                <g transform="translate(0 97)">
+                  <use
+                    href="#sanctuary-ornament"
+                    fill="url(#sanctuary-gold)"
+                    color="#bf923d"
+                  />
+                  <text x="218" y="6">
+                    Enter Sanctuary
+                  </text>
+                </g>
+              </svg>
             </button>
           </div>
         </section>
