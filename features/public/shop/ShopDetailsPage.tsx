@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import SacredOrb from "@/features/public/home/SacredOrb";
+// import SacredOrb from "@/features/public/home/SacredOrb";
 
 interface EbookDetailsViewProps {
   ebook: EBook;
@@ -51,7 +51,7 @@ export default function ShopDetailsView({
                   className="pointer-events-none absolute inset-0"
                   aria-hidden="true"
                 >
-                  <SacredOrb />
+                  {/* <SacredOrb /> */}
                 </div>
                 <div className="absolute inset-[25%] z-10 overflow-hidden rounded-md shadow-[0_10px_25px_#0009]">
                   <Image
