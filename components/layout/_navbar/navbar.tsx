@@ -28,6 +28,7 @@ export function Navbar() {
     pathname === href.split("#")[0] ||
     (href !== "/" && pathname.startsWith(`${href.split("#")[0]}/`));
 
+  const thresholdActive = isActive("/homepage");
   const templesActive = pathname.startsWith("/temples");
 
   return (
@@ -45,14 +46,14 @@ export function Navbar() {
         >
           <Image
             src="/images/bh_logo.webp"
-            alt="BlissFully Healing"
+            alt="House of Vinya"
             width={60}
             height={60}
             className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
           />
 
           <div className="min-w-0 leading-tight">
-            <p className="truncate">Blissfully Healing</p>
+            <p className="truncate">House of Vinya</p>
             <p className="hidden text-[11px] font-semibold uppercase tracking-[0.18em] text-[#9a6b4f] sm:block">
               Healing space
             </p>
@@ -62,8 +63,8 @@ export function Navbar() {
         <div className="hidden items-center gap-[26px] text-md font-semibold uppercase tracking-[0.16em] text-[#6f5c4f] xl:flex">
           <Link
             href="/homepage"
-            aria-current={isActive("/homepage#journey") ? "page" : undefined}
-            className={`transition hover:text-[#8f6249] ${isActive("/homepage") ? "text-[#8f6249]" : ""}`}
+            aria-current={thresholdActive ? "page" : undefined}
+            className={`transition hover:text-[#8f6249] ${thresholdActive ? "text-[#8f6249]" : ""}`}
           >
             The Threshold
           </Link>
@@ -187,9 +188,9 @@ export function Navbar() {
           <div className="mx-auto grid max-w-7xl gap-1 text-md font-semibold uppercase tracking-[0.14em] text-[#6f5c4f]">
             <Link
               href="/homepage"
-              aria-current={isActive("/homepage") ? "page" : undefined}
+              aria-current={thresholdActive ? "page" : undefined}
               onClick={() => setOpen(false)}
-              className={`rounded-md px-3 py-2 transition hover:bg-[#f8f0e8] hover:text-[#8f6249] ${isActive("/homepage#journey") ? "bg-[#f8f0e8] text-[#8f6249]" : ""}`}
+              className={`rounded-md px-3 py-2 transition hover:bg-[#f8f0e8] hover:text-[#8f6249] ${thresholdActive ? "bg-[#f8f0e8] text-[#8f6249]" : ""}`}
             >
               The Threshold
             </Link>

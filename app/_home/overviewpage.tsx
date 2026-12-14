@@ -241,14 +241,14 @@ export default function HomeOverviewPage() {
           <div className="text-center">
             <Image
               src="/images/bh_logo.webp"
-              alt="Blissfully Healing"
+              alt="House of Vinya"
               width={170}
               height={170}
               className="mx-auto animate-pulse"
             />
 
             <h1 className="mt-4 font-[family-name:var(--font-moriah-riona)] text-4xl text-[#d4af37]">
-              Blissfully Healing
+              House of Vinya
             </h1>
           </div>
         </div>
@@ -261,7 +261,7 @@ export default function HomeOverviewPage() {
         <section className={styles.stage}>
           <div className={styles.hero}>
             <div className="w-full">
-              <p className={styles.eyebrow}>Blissfully Healing</p>
+              <p className={styles.eyebrow}>House of Vinya</p>
 
               <h1 className={styles.title}>
                 A Love Letter to My Beloved
@@ -314,7 +314,7 @@ export default function HomeOverviewPage() {
                     <p className={styles.letterIntro}>To you, my Beloved,</p>
 
                     <p className="mt-2">
-                      Welcome to Blissfully Healing, a sanctuary crafted for
+                      Welcome to House of Vinya, a sanctuary crafted for
                       those ready to reconnect with themselves. Step in as you
                       are - there&apos;s no need to fix or manage anything; this
                       is the beginning of your restoration.
@@ -331,7 +331,7 @@ export default function HomeOverviewPage() {
                     <p className="mt-2">
                       Your sovereignty is innate, like the geometry of the
                       heart. Growth and expansion happen when conditions are
-                      right, not through forced effort. Blissfully Healing
+                      right, not through forced effort. House of Vinya
                       honors your past shadows as grounding forces that allow
                       your spirit to rise, embracing the ease of true
                       self-sovereignty.
