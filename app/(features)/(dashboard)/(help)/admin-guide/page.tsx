@@ -4,7 +4,7 @@ import PageUnderDevelopment from '@/components/common/comming-soon';
 
 export const metadata: Metadata = createMetadata({
  title: "Admin Guide",
- description: "Private Blissfully Healing administration guidance.",
+ description: "Private House of Vinya administration guidance.",
  path: "/admin-guide",
  noIndex: true,
 });

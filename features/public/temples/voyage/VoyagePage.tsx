@@ -254,7 +254,7 @@ export default function VoyagePage() {
               BEGIN YOUR RETREAT →
             </button>
             <span className="mt-[14vh] block text-[7px] tracking-[0.23em] text-[#97a293]">
-              TEMPLE OF VOYAGE · BLISSFULLY HEALING
+              TEMPLE OF VOYAGE · HOUSE OF VINYA
             </span>
           </div>
         </section>

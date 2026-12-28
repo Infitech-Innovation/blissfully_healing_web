@@ -4,7 +4,7 @@ import DashboardShell from "./DashboardShell";
 
 export const metadata: Metadata = createMetadata({
   title: "Dashboard",
-  description: "Private Blissfully Healing dashboard workspace.",
+  description: "Private House of Vinya dashboard workspace.",
   path: "/dashboard",
   noIndex: true,
 });

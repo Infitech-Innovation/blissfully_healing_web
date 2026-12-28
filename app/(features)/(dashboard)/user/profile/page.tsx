@@ -5,7 +5,7 @@ import { ProfileHeader } from "@/features/private/profile/profile_header";
 
 export const metadata: Metadata = createMetadata({
   title: "Profile",
-  description: "View your private Blissfully Healing profile.",
+  description: "View your private House of Vinya profile.",
   path: "/user/profile",
   noIndex: true,
 });

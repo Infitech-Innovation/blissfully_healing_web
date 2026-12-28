@@ -22,7 +22,7 @@ export default function HomePage() {
             <em>It is remembering who you were</em><br />
             before the world told you otherwise.”
           </blockquote>
-          <span>— BLISSFULLY HEALING</span>
+          <span>— HOUSE OF VINYA</span>
         </motion.div>
       </section>
 

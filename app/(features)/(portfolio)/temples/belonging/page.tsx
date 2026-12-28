@@ -5,7 +5,7 @@ import { FinalBelongingPassage } from "@/features/public/temples/belonging/Final
 
 export const metadata: Metadata = createMetadata({
   title: "Temple of Belonging",
-  description: "Explore the Blissfully Healing Temple of Belonging.",
+  description: "Explore the House of Vinya Temple of Belonging.",
   path: "/temples/belonging",
 });
 

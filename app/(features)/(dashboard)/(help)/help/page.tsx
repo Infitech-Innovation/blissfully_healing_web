@@ -4,7 +4,7 @@ import HelpCenterPage from "./_components/HelpCenter";
 
 export const metadata: Metadata = createMetadata({
  title: "Help Center",
- description: "Find private Blissfully Healing dashboard help and guidance.",
+ description: "Find private House of Vinya dashboard help and guidance.",
  path: "/help",
  noIndex: true,
 });

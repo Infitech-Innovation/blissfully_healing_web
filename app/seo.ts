@@ -4,7 +4,7 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://blissfullyhealing.com"
 ).replace(/\/$/, "");
 
-export const siteName = "Blissfully Healing";
+export const siteName = "House of Vinya";
 const titleSuffix = ` | ${siteName}`;
 
 function getBrandedTitle(title: string) {

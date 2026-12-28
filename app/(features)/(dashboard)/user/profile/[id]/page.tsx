@@ -4,7 +4,7 @@ import { EditProfileForm } from '../forms/EditForm';
 
 export const metadata: Metadata = createMetadata({
   title: "Edit Profile",
-  description: "Update your private Blissfully Healing profile.",
+  description: "Update your private House of Vinya profile.",
   path: "/user/profile/edit",
   noIndex: true,
 });

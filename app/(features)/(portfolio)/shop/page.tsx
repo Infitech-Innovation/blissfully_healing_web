@@ -7,7 +7,7 @@ import { getEbooks } from "@/services/ebooks.endpoints";
 import { dehydrate, QueryClient } from "@tanstack/react-query";
 
 export const metadata: Metadata = createMetadata({
-    title: "Marketplace | Blissfully Healing",
+    title: "Marketplace | House of Vinya",
     description:
         "Discover a curated selection of ebooks and jewelry designed to support your healing journey. Explore our marketplace for tools that nurture your mind, body, and spirit.",
     path: "/shop",

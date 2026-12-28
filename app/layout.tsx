@@ -10,12 +10,12 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteName,
-    template: "%s | Blissfully Healing",
+    template: "%s | House of Vinya",
   },
   description:
-    "Blissfully Healing is a digital wellness sanctuary for courses, retreats, support groups, healing videos, and guided resources for emotional and spiritual care.",
+    "House of Vinya is a digital wellness sanctuary for courses, retreats, support groups, healing videos, and guided resources for emotional and spiritual care.",
   keywords: [
-    "Blissfully Healing",
+    "House of Vinya",
     "wellness courses",
     "healing retreats",
     "support groups",

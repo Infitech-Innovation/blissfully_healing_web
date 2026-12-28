@@ -27,19 +27,19 @@ export function TempleHeader({
     >
       <Link
         href="/homepage#top"
-        aria-label="Go to Blissfully Healing home page"
+        aria-label="Go to House of Vinya home page"
         className="flex w-max items-center gap-2 text-[#f1d79b] transition hover:text-white"
       >
         <Image
           src="/images/bh_logo.webp"
-          alt="Blissfully Healing"
+          alt="House of Vinya"
           width={44}
           height={44}
           className="h-10 w-10 object-contain sm:h-11 sm:w-11"
           priority
         />
         <span className="hidden text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#c9bdac] sm:inline">
-          Blissfully Healing
+          House of Vinya
         </span>
       </Link>
       <p

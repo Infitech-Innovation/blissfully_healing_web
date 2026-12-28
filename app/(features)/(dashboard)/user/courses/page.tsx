@@ -12,7 +12,7 @@ import HydrationProvider from "@/lib/hydration-provider";
 
 export const metadata: Metadata = createMetadata({
   title: "My Courses",
-  description: "View and continue your enrolled Blissfully Healing courses.",
+  description: "View and continue your enrolled House of Vinya courses.",
   path: "/user/courses",
   noIndex: true,
 });

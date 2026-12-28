@@ -8,7 +8,7 @@ import ContactSidebar from "@/features/public/contact/ContactSidebar";
 export const metadata: Metadata = createMetadata({
   title: "Contact",
   description:
-    "Contact Blissfully Healing for support, guidance, partnerships, and wellness program questions.",
+    "Contact House of Vinya for support, guidance, partnerships, and wellness program questions.",
   path: "/contact",
 });
 

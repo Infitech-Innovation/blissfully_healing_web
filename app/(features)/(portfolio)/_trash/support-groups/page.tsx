@@ -9,7 +9,7 @@
 // export const metadata: Metadata = createMetadata({
 //   title: "Support Groups",
 //   description:
-//     "Find facilitated Blissfully Healing support groups for grief, anxiety, burnout, parenting, and emotional care.",
+//     "Find facilitated House of Vinya support groups for grief, anxiety, burnout, parenting, and emotional care.",
 //   path: "/support-groups",
 // });
 

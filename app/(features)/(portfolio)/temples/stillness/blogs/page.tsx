@@ -12,7 +12,7 @@ import HydrationProvider from "@/lib/hydration-provider";
 export const metadata: Metadata = createMetadata({
   title: "Healing Journal",
   description:
-    "Read Blissfully Healing articles on emotional wellness, spiritual care, somatic practice, and personal reconnection.",
+    "Read House of Vinya articles on emotional wellness, spiritual care, somatic practice, and personal reconnection.",
   path: "/blogs",
 });
 

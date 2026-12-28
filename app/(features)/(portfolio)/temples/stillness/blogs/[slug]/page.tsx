@@ -23,14 +23,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     return createMetadata({
       title: blog.seo_title || blog.title,
-      description: blog.seo_description || blog.excerpt || "Read this Blissfully Healing journal article.",
+      description: blog.seo_description || blog.excerpt || "Read this House of Vinya journal article.",
       path: `/blogs/${slug}`,
       image: blog.cover_image || "/opengraph-image.png",
     });
   } catch {
     return createMetadata({
       title: "Healing Journal Article",
-      description: "Read this Blissfully Healing journal article.",
+      description: "Read this House of Vinya journal article.",
       path: `/blogs/${slug}`,
     });
   }

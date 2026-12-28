@@ -4,7 +4,7 @@ import { createMetadata } from "@/app/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Dashboard Overview",
-  description: "Private Blissfully Healing account overview and activity dashboard.",
+  description: "Private House of Vinya account overview and activity dashboard.",
   path: "/dashboard",
   noIndex: true,
 });

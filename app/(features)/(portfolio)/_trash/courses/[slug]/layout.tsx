@@ -16,14 +16,14 @@
 
 //     return createMetadata({
 //       title: course.title,
-//       description: course.short_description || course.full_description || "Explore this Blissfully Healing course.",
+//       description: course.short_description || course.full_description || "Explore this House of Vinya course.",
 //       path: `/courses/${slug}`,
 //       image: course.image || "/opengraph-image.png",
 //     });
 //   } catch {
 //     return createMetadata({
 //       title: "Course Details",
-//       description: "Explore this Blissfully Healing course.",
+//       description: "Explore this House of Vinya course.",
 //       path: `/courses/${slug}`,
 //     });
 //   }

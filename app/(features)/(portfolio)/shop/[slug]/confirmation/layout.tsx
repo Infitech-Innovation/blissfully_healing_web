@@ -4,7 +4,7 @@ import { createMetadata } from "@/app/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "E-Book Checkout Confirmation",
-  description: "Confirm your Blissfully Healing e-book checkout.",
+  description: "Confirm your House of Vinya e-book checkout.",
   path: "/shop/confirmation",
   noIndex: true,
 });

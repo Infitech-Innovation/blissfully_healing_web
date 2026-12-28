@@ -9,7 +9,7 @@ interface PageProps {
 
 export const metadata: Metadata = createMetadata({
   title: "My Course Details",
-  description: "View your private Blissfully Healing course details.",
+  description: "View your private House of Vinya course details.",
   path: "/user/courses/details",
   noIndex: true,
 });

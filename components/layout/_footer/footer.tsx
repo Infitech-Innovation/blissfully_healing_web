@@ -49,14 +49,14 @@
 //             >
 //               <Image
 //                 src="/images/bh_logo.webp"
-//                 alt="Blissfully Healing"
+//                 alt="House of Vinya"
 //                 width={128}
 //                 height={128}
 //                 className="h-20 w-20 shrink-0 object-contain"
 //               />
 //               <span>
 //                 <span className="block font-serif text-3xl font-semibold leading-none text-white">
-//                   Blissfully Healing
+//                   House of Vinya
 //                 </span>
 //                 <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.22em] text-[#d8b06a]">
 //                   Royal healing sanctuary
@@ -143,7 +143,7 @@
 
 //         <div className="mt-14 border-t border-white/10 pt-6">
 //           <div className="flex flex-col justify-between gap-4 text-xs text-white/48 md:flex-row md:items-center">
-//             <p>Copyright {year} Blissfully Healing. All rights reserved.</p>
+//             <p>Copyright {year} House of Vinya. All rights reserved.</p>
 //             <div className="flex flex-wrap gap-x-6 gap-y-2">
 //               <Link href="/security" className="transition hover:text-white/80">
 //                 Security

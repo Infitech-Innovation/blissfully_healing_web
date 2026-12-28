@@ -94,7 +94,7 @@ const SidebarBody = ({
             <div className="flex h-12 w-12 items-center justify-center">
               <Image
                 src="/images/bh_logo.webp"
-                alt="BlissFully Healing"
+                alt="House of Vinya"
                 width={40}
                 height={40}
                 className="object-contain"
@@ -102,7 +102,7 @@ const SidebarBody = ({
             </div>
 
             <span className="text-base font-bold text-foreground">
-              BlissFully Healing
+              House of Vinya
             </span>
           </div>
         )}

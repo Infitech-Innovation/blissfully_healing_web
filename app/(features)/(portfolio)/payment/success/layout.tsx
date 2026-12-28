@@ -4,7 +4,7 @@ import { createMetadata } from "@/app/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Payment Status",
-  description: "Review the status of your Blissfully Healing payment.",
+  description: "Review the status of your House of Vinya payment.",
   path: "/payment/success",
   noIndex: true,
 });

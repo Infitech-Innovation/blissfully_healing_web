@@ -5,7 +5,7 @@
 // export const metadata: Metadata = createMetadata({
 //   title: "Courses",
 //   description:
-//     "Explore Blissfully Healing courses and guided programs for emotional wellness, somatic practice, and spiritual growth.",
+//     "Explore House of Vinya courses and guided programs for emotional wellness, somatic practice, and spiritual growth.",
 //   path: "/courses",
 // });
 

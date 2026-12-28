@@ -7,7 +7,7 @@ import { createMetadata } from "@/app/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Create Account",
-  description: "Create a private Blissfully Healing account to access your wellness resources.",
+  description: "Create a private House of Vinya account to access your wellness resources.",
   path: "/register",
   noIndex: true,
 });
@@ -26,12 +26,12 @@ export default function RegisterPage() {
                 width={400}
                 height={280}
                 className="h-auto w-full object-contain"
-                alt="Blissfully Healing Branding"
+                alt="House of Vinya Branding"
                 priority
               />
             </div>
             <h3 className="mt-3 font-[family-name:var(--font-moriah-riona)] text-4xl text-[#b28b67] tracking-wide">
-              Blissfully Healing
+              House of Vinya
             </h3>
             <p className="mt-3 hidden font-serif text-sm text-[#7a6658] md:block max-w-[240px]">
               Begin your supportive journey into emotional grounding and structured self-care.

@@ -9,7 +9,7 @@ import { fetchVideosList } from "@/services/videos.endpoints";
 export const metadata: Metadata = createMetadata({
   title: "Healing Videos",
   description:
-    "Watch Blissfully Healing video resources for guided care, emotional wellness, and reflection.",
+    "Watch House of Vinya video resources for guided care, emotional wellness, and reflection.",
   path: "/temples/stillness/videos",
 });
 

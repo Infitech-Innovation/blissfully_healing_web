@@ -83,7 +83,7 @@ export default function HealingVideosPage() {
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1.5">
-                                        <p className="text-md font-bold text-[#2f251f]">Blissfully Healing</p>
+                                        <p className="text-md font-bold text-[#2f251f]">House of Vinya</p>
                                         <UserCheck className="h-3.5 w-3.5 text-[#b28b67]" />
                                     </div>
                                     <p className="text-[11px] uppercase font-bold tracking-wider text-[#b28b67]">
@@ -218,7 +218,7 @@ export default function HealingVideosPage() {
                                                     {video.title}
                                                 </h5>
                                                 <p className="text-[11px] font-medium text-[#6f5c4f] mt-1 truncate">
-                                                    Blissfully Healing
+                                                    House of Vinya
                                                 </p>
                                             </div>
                                             <span className="text-[10px] font-medium text-[#b28b67] mt-0.5 block">

@@ -52,7 +52,7 @@ export default function WhyUs() {
             <div className="mx-auto max-w-5xl">
                 <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-[#aaa6a0]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#d4af37]" /> Why
-                    Blissfully Healing
+                    House of Vinya
                 </span>
                 <h1 id="why-us-title" className="mt-7">
                     Healing is a journey.
@@ -63,7 +63,7 @@ export default function WhyUs() {
                 </h1>
                 <div className="mt-8 flex justify-center">
                     <p className="w-full max-w-xl text-center text-[#aaa7a5]">
-                        Blissfully Healing brings guidance, community, and care together in a
+                        House of Vinya brings guidance, community, and care together in a
                         space where you can reconnect with yourself.
                     </p>
                 </div>
@@ -72,7 +72,7 @@ export default function WhyUs() {
                 <div className="absolute left-1/2 top-1/2 aspect-square h-[76%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#e9c24c] shadow-[0_0_50px_#d4af3714]" />
                 <div className="absolute left-1/2 top-1/2 flex aspect-square h-[64%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full border border-[#3e382b] bg-[#080807]">
                     <span className="text-[clamp(19px,3vw,28px)] font-semibold tracking-tight">
-                        blissfully <span className="text-[#d4af37]">healing.</span>
+                        House of <span className="text-[#d4af37]">Vinya.</span>
                     </span>
                     <span className="mt-3 text-[8px] font-semibold uppercase tracking-[.17em] text-[#a8a29a]">
                         Heal · Connect · Grow

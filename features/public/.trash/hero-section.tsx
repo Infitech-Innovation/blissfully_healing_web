@@ -49,7 +49,7 @@
 //             Return to the wisdom within.
 //           </h1>
 //           <p className="mx-auto max-w-[630px] text-base font-light leading-[1.85] text-[#67584f] sm:text-md lg:mx-0">
-//             Blissfully Healing is a luxurious digital sanctuary created for
+//             House of Vinya is a luxurious digital sanctuary created for
 //             those seeking deeper restoration, meaningful self-discovery and a
 //             more intentional way of living.
 //           </p>

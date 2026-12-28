@@ -23,7 +23,7 @@ export default function HeroSection() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 1.2 }}
         >
-          Blissfully Healing is a sanctuary for reflection, restoration and the
+          House of Vinya is a sanctuary for reflection, restoration and the
           journey back to yourself.
         </motion.div>
         <a className="cta" href="#temples">
@@ -34,7 +34,7 @@ export default function HeroSection() {
       <div className="film">
         <video autoPlay muted loop playsInline>
           {/* <source src="/threshold-film.mp4" type="video/mp4"/> */}
-          <source src="/video/walking_hb.mp4" type="video/mp4" />
+          <source src="/video/house_vinya.mp4" type="video/mp4"  />
         </video>
         <div className="filmFallback">
           <span>YOUR FILM</span>

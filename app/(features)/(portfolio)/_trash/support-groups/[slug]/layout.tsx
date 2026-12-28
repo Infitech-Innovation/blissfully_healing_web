@@ -16,14 +16,14 @@
 
 //     return createMetadata({
 //       title: group.title,
-//       description: group.short_description || "Explore this Blissfully Healing support group.",
+//       description: group.short_description || "Explore this House of Vinya support group.",
 //       path: `/support-groups/${slug}`,
 //       image: group.icon_image || "/opengraph-image.png",
 //     });
 //   } catch {
 //     return createMetadata({
 //       title: "Support Group Details",
-//       description: "Explore this Blissfully Healing support group.",
+//       description: "Explore this House of Vinya support group.",
 //       path: `/support-groups/${slug}`,
 //     });
 //   }

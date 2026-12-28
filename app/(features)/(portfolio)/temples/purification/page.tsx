@@ -218,7 +218,7 @@ export default function PurificationPage() {
           <br />
           <em>for what is ready to arrive.</em>
         </h1>
-        <h4 className="mt-16">BLISSFULLY HEALING</h4>
+        <h4 className="mt-16">HOUSE OF VINYA</h4>
       </section>
       <PurificationPassageSection />
     </div>

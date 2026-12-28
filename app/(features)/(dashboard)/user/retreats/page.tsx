@@ -9,7 +9,7 @@ import { dehydrate, QueryClient } from "@tanstack/react-query";
 
 export const metadata: Metadata = createMetadata({
     title: "My Retreats",
-    description: "Review your Blissfully Healing retreat registrations.",
+    description: "Review your House of Vinya retreat registrations.",
     path: "/user/retreats",
     noIndex: true,
 });

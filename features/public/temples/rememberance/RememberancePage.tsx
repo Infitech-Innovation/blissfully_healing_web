@@ -259,7 +259,7 @@ export default function RemembrancePage() {
         </h1>
       </section>
       <RememberancePassageSection />
-      {/* <section id="remember-invitation" className="remember-invitation"><div className="remember-invitation-light" /><div className="remember-invitation-inner remember-reveal"><span className="remember-kicker">THE TEMPLE OF REMEMBRANCE</span><h2>Your next chapter<br /><em>begins within.</em></h2><a href="#remember-collection" className="remember-invitation-cta">DISCOVER YOUR COURSE <MoveUpRight size={17} /></a></div><div className="remember-invitation-bottom"><span>BLISSFULLY HEALING</span><span>REMEMBRANCE · THE LIVING ARCHIVE</span></div></section> */}
+      {/* <section id="remember-invitation" className="remember-invitation"><div className="remember-invitation-light" /><div className="remember-invitation-inner remember-reveal"><span className="remember-kicker">THE TEMPLE OF REMEMBRANCE</span><h2>Your next chapter<br /><em>begins within.</em></h2><a href="#remember-collection" className="remember-invitation-cta">DISCOVER YOUR COURSE <MoveUpRight size={17} /></a></div><div className="remember-invitation-bottom"><span>HOUSE OF VINYA</span><span>REMEMBRANCE · THE LIVING ARCHIVE</span></div></section> */}
       {selected && (
         <CourseModal
           key={selected.slug}

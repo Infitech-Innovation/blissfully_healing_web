@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: EbookLayoutProps): Promise<Me
   } catch {
     return createMetadata({
       title: "E-Book Details",
-      description: "Explore this Blissfully Healing digital guide.",
+      description: "Explore this House of Vinya digital guide.",
       path: `/shop/${slug}`,
     });
   }

@@ -4,7 +4,7 @@ import PageUnderDevelopment from '@/components/common/comming-soon';
 
 export const metadata: Metadata = createMetadata({
  title: "Security",
- description: "Private Blissfully Healing account security information.",
+ description: "Private House of Vinya account security information.",
  path: "/security",
  noIndex: true,
 });

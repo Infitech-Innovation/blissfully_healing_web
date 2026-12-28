@@ -4,7 +4,7 @@ import MyHealingJourneyPage from "@/features/private/journey/MyHealingJourney";
 
 export const metadata: Metadata = createMetadata({
  title: "My Healing Journey",
- description: "Track your private Blissfully Healing journey and progress.",
+ description: "Track your private House of Vinya journey and progress.",
  path: "/user/journey",
  noIndex: true,
 });

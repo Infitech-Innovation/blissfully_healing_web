@@ -9,7 +9,7 @@ import { Metadata } from "next";
 export const metadata: Metadata = createMetadata({
   title: "Voyage",
   description:
-    "Explore Blissfully Healing retreats designed for restoration, emotional spaciousness, and grounded integration.",
+    "Explore House of Vinya retreats designed for restoration, emotional spaciousness, and grounded integration.",
   path: "/temples/voyage",
 });
 

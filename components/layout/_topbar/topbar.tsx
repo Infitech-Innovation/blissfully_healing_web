@@ -54,7 +54,7 @@ export function Topbar({ onMenuClick }: TopbarProps) {
     const match = SORTED_PATHS.find(
       (path) => pathname === path || pathname.startsWith(`${path}/`)
     );
-    return match ? TITLE_MAP[match] : "Blissfully Healing";
+    return match ? TITLE_MAP[match] : "House of Vinya";
   }, [pathname]);
 
   return (

@@ -40,6 +40,20 @@ const temples = [
     "https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?w=600&auto=format&fit=crop&q=60",
     "/temples/remembrance",
   ],
+  [
+    "VI",
+    "Temple Scrolls",
+    "Timeless wisdom, unrolled one story at a time.",
+    "https://images.unsplash.com/photo-1763318188790-fd36a659ae43?w=600&auto=format&fit=crop&q=60",
+    "/temples/scrolls",
+  ],
+  // [
+  //   "VI",
+  //   "Temple of Belonging",
+  //   "Connection through the vastness of the shared soul.",
+  //   "https://images.pexels.com/photos/31433821/pexels-photo-31433821.jpeg",
+  //   "/temples/belonging",
+  // ],
 ];
 
 export default function TempleSectionPage() {

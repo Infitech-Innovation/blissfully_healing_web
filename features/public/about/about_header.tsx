@@ -31,7 +31,7 @@ export default function AboutHeader() {
             Space for Healing
           </h1>
           <p className="mt-[42px] mb-[17px] max-w-[480px] text-[#a5a3ae]">
-            Blissfully Healing is a digital wellness platform focused on
+            House of Vinya is a digital wellness platform focused on
             spiritual healing, mental health, and personal reconnection.
             <br />
             <br />

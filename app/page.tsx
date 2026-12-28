@@ -5,7 +5,7 @@ import HomeOverviewPage from "./_home/overviewpage";
 export const metadata: Metadata = createMetadata({
   title: "Welcome",
   description:
-    "Enter Blissfully Healing, a digital sanctuary for guided wellness, healing resources, and intentional care.",
+    "Enter House of Vinya, a digital sanctuary for guided wellness, healing resources, and intentional care.",
   path: "/",
 });
 

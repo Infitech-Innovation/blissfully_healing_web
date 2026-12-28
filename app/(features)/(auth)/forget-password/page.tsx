@@ -4,7 +4,7 @@ import ForgotPassword from "./forgot-password";
 
 export const metadata: Metadata = createMetadata({
   title: "Forgot Password",
-  description: "Request a Blissfully Healing password reset link.",
+  description: "Request a House of Vinya password reset link.",
   path: "/forget-password",
   noIndex: true,
 });

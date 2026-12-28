@@ -9,7 +9,7 @@ import { dehydrate, QueryClient } from "@tanstack/react-query";
 
 export const metadata: Metadata = createMetadata({
     title: "My Support Groups",
-    description: "View and manage your Blissfully Healing support group memberships.",
+    description: "View and manage your House of Vinya support group memberships.",
     path: "/user/support-groups",
     noIndex: true,
 });

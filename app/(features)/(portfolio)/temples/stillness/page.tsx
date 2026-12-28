@@ -10,7 +10,7 @@ import { dehydrate, QueryClient } from "@tanstack/react-query";
 
 export const metadata: Metadata = createMetadata({
     title: "Temple of Stillness",
-    description: "Explore the Blissfully Healing Temple of Stillness.",
+    description: "Explore the House of Vinya Temple of Stillness.",
     path: "/temples/stillness",
 });
 

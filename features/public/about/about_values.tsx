@@ -433,7 +433,7 @@ export default function AboutValues() {
                   {steps[active].title}
                 </div>
                 <span className="mt-4 text-sm tracking-widest text-[#bfa65f]">
-                  BLISSFULLY HEALING
+                  HOUSE OF VINYA
                 </span>
               </div>
             ) : (

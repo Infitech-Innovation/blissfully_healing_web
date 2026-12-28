@@ -4,7 +4,7 @@
 
 // export const metadata: Metadata = createMetadata({
 //   title: "Course Learning",
-//   description: "Continue a Blissfully Healing course lesson.",
+//   description: "Continue a House of Vinya course lesson.",
 //   path: "/courses/learn",
 //   noIndex: true,
 // });

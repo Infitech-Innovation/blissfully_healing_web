@@ -28,7 +28,7 @@
 //             Renewal
 //           </h1>
 //           <p className="mb-10 max-w-md text-base leading-8 text-white/72">
-//             Blissfully Healing retreats are intimate sanctuaries for slowing
+//             House of Vinya retreats are intimate sanctuaries for slowing
 //             down, being held, and returning to your natural rhythm with softness
 //             and care.
 //           </p>

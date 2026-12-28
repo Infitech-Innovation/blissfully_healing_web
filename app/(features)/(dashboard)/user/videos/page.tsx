@@ -4,7 +4,7 @@ import HealingVideosPage from "@/features/private/video/VideosPage";
 
 export const metadata: Metadata = createMetadata({
  title: "My Videos",
- description: "Watch private Blissfully Healing video resources.",
+ description: "Watch private House of Vinya video resources.",
  path: "/user/videos",
  noIndex: true,
 });

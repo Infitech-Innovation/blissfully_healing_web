@@ -16,14 +16,14 @@
 
 //     return createMetadata({
 //       title: retreat.title,
-//       description: retreat.short_description || "Explore this Blissfully Healing retreat.",
+//       description: retreat.short_description || "Explore this House of Vinya retreat.",
 //       path: `/retreats/${slug}`,
 //       image: retreat.cover_image || "/opengraph-image.png",
 //     });
 //   } catch {
 //     return createMetadata({
 //       title: "Retreat Details",
-//       description: "Explore this Blissfully Healing retreat.",
+//       description: "Explore this House of Vinya retreat.",
 //       path: `/retreats/${slug}`,
 //     });
 //   }

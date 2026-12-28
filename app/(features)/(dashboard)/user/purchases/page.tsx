@@ -4,7 +4,7 @@ import PurchaseHist from "@/features/private/payments/PurchaseHist";
 
 export const metadata: Metadata = createMetadata({
   title: "Purchases",
-  description: "Review your private Blissfully Healing purchase history.",
+  description: "Review your private House of Vinya purchase history.",
   path: "/user/purchases",
   noIndex: true,
 });

@@ -4,7 +4,7 @@ import PageUnderDevelopment from "@/components/common/comming-soon";
 
 export const metadata: Metadata = createMetadata({
   title: "Reset Password",
-  description: "Set a new password for your Blissfully Healing account.",
+  description: "Set a new password for your House of Vinya account.",
   path: "/reset-password",
   noIndex: true,
 });

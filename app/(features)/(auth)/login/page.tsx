@@ -7,7 +7,7 @@ import { createMetadata } from "@/app/seo";
 
 export const metadata: Metadata = createMetadata({
   title: "Login",
-  description: "Sign in to your private Blissfully Healing account.",
+  description: "Sign in to your private House of Vinya account.",
   path: "/login",
   noIndex: true,
 });
@@ -25,7 +25,7 @@ export default function LoginPage() {
               width={400}
               height={280}
               className="h-auto w-full object-contain"
-              alt="Blissfully Healing Identity"
+              alt="House of Vinya Identity"
               priority // Replaces loading="eager" for better Next.js LCP optimization flags
             />
           </div>

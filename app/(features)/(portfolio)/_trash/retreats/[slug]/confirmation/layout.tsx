@@ -4,7 +4,7 @@
 
 // export const metadata: Metadata = createMetadata({
 //   title: "Retreat Confirmation",
-//   description: "Confirm your Blissfully Healing retreat registration.",
+//   description: "Confirm your House of Vinya retreat registration.",
 //   path: "/retreats/confirmation",
 //   noIndex: true,
 // });

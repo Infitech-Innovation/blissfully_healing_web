@@ -4,7 +4,7 @@ import PageUnderDevelopment from '@/components/common/comming-soon';
 
 export const metadata: Metadata = createMetadata({
  title: "User Dashboard",
- description: "Private Blissfully Healing user dashboard.",
+ description: "Private House of Vinya user dashboard.",
  path: "/user",
  noIndex: true,
 });

@@ -3,9 +3,9 @@ import { createMetadata } from "@/app/seo";
 import PortfolioShell from "./PortfolioShell";
 
 export const metadata: Metadata = createMetadata({
-  title: "Blissfully Healing Wellness Sanctuary",
+  title: "House of Vinya Wellness Sanctuary",
   description:
-    "Explore Blissfully Healing courses, retreats, support groups, videos, and digital guides for emotional and spiritual care.",
+    "Explore House of Vinya courses, retreats, support groups, videos, and digital guides for emotional and spiritual care.",
   path: "/homepage",
 });
 
