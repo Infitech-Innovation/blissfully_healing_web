@@ -12,7 +12,6 @@ import {
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-// import SacredOrb from "@/features/public/home/SacredOrb";
 
 interface EbookDetailsViewProps {
   ebook: EBook;
@@ -47,18 +46,12 @@ export default function ShopDetailsView({
           <div className="md:col-span-1">
             <div className="sticky top-28 flex flex-col items-center">
               <div className="relative aspect-square w-full max-w-[400px]">
-                <div
-                  className="pointer-events-none absolute inset-0"
-                  aria-hidden="true"
-                >
-                  {/* <SacredOrb /> */}
-                </div>
-                <div className="absolute inset-[25%] z-10 overflow-hidden rounded-md shadow-[0_10px_25px_#0009]">
+                <div className="absolute inset-0 overflow-hidden rounded-md shadow-[0_10px_25px_#0009]">
                   <Image
                     src={book.cover_image}
                     alt={book.title}
                     fill
-                    sizes="(max-width: 767px) 50vw, 160px"
+                    sizes="(max-width: 767px) min(100vw, 400px), 320px"
                     className="object-contain"
                     unoptimized
                   />

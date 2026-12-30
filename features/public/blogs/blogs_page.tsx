@@ -8,7 +8,7 @@ import { useBlogs, useCategory } from "@/hooks/useBlogs";
 import { BlogCardItem } from "@/types/blogs.definations";
 import { BlogSectionSkeleton } from "./blogs_skeleton";
 import { cn } from "@/lib/utils";
-import { CornerFlourish } from "@/features/public/shop/ShopCard";
+import { CornerFlourish } from "@/features/public/shop/CornerFlourish";
 
 const fontDisplay = "font-[family-name:var(--font-moriah-riona)]";
 

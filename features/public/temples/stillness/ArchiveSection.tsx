@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { CornerFlourish } from "@/features/public/shop/ShopCard";
+import { CornerFlourish } from "@/features/public/shop/CornerFlourish";
 import styles from "@/features/public/ebooks/LibraryCard.module.css";
 import { eyebrowClass, fontDisplay } from "./styles";
 import { Blog } from "@/types/blogs.definations";

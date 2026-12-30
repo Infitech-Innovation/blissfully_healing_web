@@ -1,17 +1,12 @@
-﻿import type { EBookList } from "@/types/ebooks.definations";
-import SacredOrb from "@/features/public/home/SacredOrb";
+"use client";
+
+import type { EBookList } from "@/types/ebooks.definations";
+import { SacredOrbScene } from "@/features/public/home/SacredOrb";
+import { View } from "@react-three/drei";
+import { Canvas } from "@react-three/fiber";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-
-export function CornerFlourish({ className }: { className: string }) {
-  return (
-    <svg className={className} viewBox="0 0 90 90" aria-hidden="true">
-      <path d="M4 82C3 41 22 10 77 5M8 8C9 33 51 41 51 19C51 2 23 5 25 22C27 36 43 24 34 18M8 8C35 10 47 48 26 51C7 54 5 27 20 26C33 25 28 43 20 35M10 76C18 52 48 43 56 59C67 81 28 89 30 69C32 51 48 60 43 71M60 9C46 20 63 37 77 21C60 24 60 17 60 9M9 60C19 48 8 39 5 35M44 45C58 40 67 43 71 51M19 18L13 13M48 47L41 40" />
-      <path d="M60 60C74 64 75 76 85 79C68 83 61 71 60 60Z" />
-    </svg>
-  );
-}
 
 const grid = "grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3";
 
@@ -36,7 +31,21 @@ export function ShopCardSkeleton() {
 
 export default function ShopCard({ library }: { library: EBookList[] }) {
   return (
-    <div className={grid}>
+    <div className={`relative isolate ${grid}`}>
+      <Canvas
+        aria-hidden="true"
+        className="z-10"
+        style={{
+          position: "fixed",
+          inset: 0,
+          width: "100%",
+          height: "100%",
+          pointerEvents: "none",
+        }}
+        camera={{ position: [0, 0, 6], fov: 40 }}
+      >
+        <View.Port />
+      </Canvas>
       {library.map((book) => (
         <article
           key={book.slug}
@@ -47,13 +56,13 @@ export default function ShopCard({ library }: { library: EBookList[] }) {
             aria-label={`View details for ${book.title}`}
             className="relative block aspect-square w-full max-w-[400px] rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#d8b975]"
           >
-            <div
+            <View
               className="pointer-events-none absolute inset-0"
               aria-hidden="true"
             >
-              <SacredOrb />
-            </div>
-            <div className="pointer-events-none absolute inset-[25%] z-10 overflow-hidden rounded-md shadow-[0_10px_25px_#0009] transition-transform duration-300 group-hover:scale-105">
+              <SacredOrbScene sharedCanvas />
+            </View>
+            <div className="pointer-events-none absolute inset-[25%] z-20 overflow-hidden rounded-md shadow-[0_10px_25px_#0009] transition-transform duration-300 group-hover:scale-105">
               <Image
                 src={book.cover_image}
                 alt=""
