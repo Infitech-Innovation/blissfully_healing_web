@@ -48,9 +48,9 @@ export function Navbar() {
           <Image
             src="/images/bh_logo.webp"
             alt="House of Vinya"
-            width={60}
-            height={60}
-            className="h-12 w-12 shrink-0 object-contain sm:h-14 sm:w-14"
+            width={912}
+            height={898}
+            className="h-auto w-12 shrink-0 object-contain sm:w-14"
           />
 
           <div className="min-w-0 leading-tight">

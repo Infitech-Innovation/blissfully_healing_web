@@ -139,7 +139,7 @@ export function ReflectionPoolSection({
   );
 }
 
-function ReflectionModal({
+export function ReflectionModal({
   video,
   onClose,
   onNext,

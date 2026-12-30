@@ -95,9 +95,9 @@ const SidebarBody = ({
               <Image
                 src="/images/bh_logo.webp"
                 alt="House of Vinya"
-                width={40}
-                height={40}
-                className="object-contain"
+                width={912}
+                height={898}
+                className="h-auto w-10 object-contain"
               />
             </div>
 

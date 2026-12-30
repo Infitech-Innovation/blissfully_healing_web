@@ -23,8 +23,8 @@ export default function RegisterPage() {
             <div className="w-32 sm:w-40 md:w-48">
               <Image
                 src="/images/bh_logo.webp"
-                width={400}
-                height={280}
+                width={912}
+                height={898}
                 className="h-auto w-full object-contain"
                 alt="House of Vinya Branding"
                 priority

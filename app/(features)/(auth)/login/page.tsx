@@ -22,8 +22,8 @@ export default function LoginPage() {
           <div className="w-32 sm:w-36">
             <Image
               src="/images/bh_logo.webp"
-              width={400}
-              height={280}
+              width={912}
+              height={898}
               className="h-auto w-full object-contain"
               alt="House of Vinya Identity"
               priority // Replaces loading="eager" for better Next.js LCP optimization flags

@@ -33,9 +33,9 @@ export function TempleHeader({
         <Image
           src="/images/bh_logo.webp"
           alt="House of Vinya"
-          width={44}
-          height={44}
-          className="h-10 w-10 object-contain sm:h-11 sm:w-11"
+          width={912}
+          height={898}
+          className="h-auto w-10 object-contain sm:w-11"
           priority
         />
         <span className="hidden text-[0.62rem] font-semibold uppercase tracking-[0.16em] text-[#c9bdac] sm:inline">

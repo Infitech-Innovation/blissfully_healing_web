@@ -242,9 +242,9 @@ export default function HomeOverviewPage() {
             <Image
               src="/images/bh_logo.webp"
               alt="House of Vinya"
-              width={170}
-              height={170}
-              className="mx-auto animate-pulse"
+              width={912}
+              height={898}
+              className="mx-auto h-auto w-[170px] animate-pulse"
             />
 
             <h1 className="mt-4 font-[family-name:var(--font-moriah-riona)] text-4xl text-[#d4af37]">

@@ -10,6 +10,8 @@ import { BlogDetailsSkeleton } from "./blog_details_skeleton";
 
 type Props = {
   slug: string;
+  backHref?: string;
+  backLabel?: string;
 };
 
 declare global {
@@ -55,7 +57,7 @@ function sanitizeBlogBody(body: string) {
   });
 }
 
-export default function BlogDetailsPage({ slug }: Props) {
+export default function BlogDetailsPage({ slug, backHref = "/temples/stillness/blogs", backLabel = "Back to journal" }: Props) {
   installLegacyBlogHtmlGuards();
 
   const { data: blog, isError, isLoading } = useBlogDetails(slug);
@@ -105,11 +107,11 @@ export default function BlogDetailsPage({ slug }: Props) {
       <header className="relative overflow-hidden border-b border-[#e9dfd4] bg-[radial-gradient(ellipse_at_80%_0%,#fffdfa,transparent_38rem),linear-gradient(180deg,#f3ece3,#f7f3ed)] px-5 pb-12 pt-8 sm:px-8 md:pb-16 md:pt-10">
         <div className="mx-auto max-w-6xl">
           <Link
-            href="/temples/stillness/blogs"
+            href={backHref}
             className="mb-12 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-[#80634e] transition hover:text-[#a36e4d] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a36e4d]"
           >
             <ArrowLeft size={15} aria-hidden="true" />
-            Back to journal
+            {backLabel}
           </Link>
 
           <div className="mx-auto max-w-4xl text-center">
@@ -216,7 +218,7 @@ export default function BlogDetailsPage({ slug }: Props) {
             </div>
           </div>
           <Link
-            href="/temples/stillness/blogs"
+            href={backHref}
             className="inline-flex items-center gap-2 px-1 py-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#80634e] transition hover:text-[#a36e4d]"
           >
             <ArrowLeft size={14} aria-hidden="true" />
